@@ -26,6 +26,11 @@ type ProjectWithContext = Project & {
   categoryLabel: string;
 };
 
+const getProjectTypes = (project: Project): ProjectType[] => {
+  const types = [project.type, ...(project.types ?? [])];
+  return types.filter((value, index) => types.indexOf(value) === index);
+};
+
 export function ProjectsPage() {
   const [lightboxProject, setLightboxProject] = useState<Project | null>(null);
   const [showControls, setShowControls] = useState(true);
@@ -54,7 +59,7 @@ export function ProjectsPage() {
   const filteredProjects =
     activeType === 'all'
       ? allProjects
-      : allProjects.filter((project) => project.type === activeType);
+      : allProjects.filter((project) => getProjectTypes(project).includes(activeType));
 
   const filterOptions: Array<{ value: ProjectType | 'all'; label: string }> = [
     { value: 'all', label: 'Todos' },
@@ -193,6 +198,12 @@ export function ProjectsPage() {
                       src={getCurrentImage(project)}
                       alt={project.title}
                       onClick={() => openLightbox(project)}
+                      onLoad={(e) =>
+                        e.currentTarget.classList.toggle(
+                          'is-portrait',
+                          e.currentTarget.naturalHeight > e.currentTarget.naturalWidth,
+                        )
+                      }
                       loading="lazy"
                     />
                   ) : (
@@ -202,7 +213,9 @@ export function ProjectsPage() {
                     </div>
                   )}
                   <span className={`tile-type type-${project.type}`}>
-                    {TYPE_LABELS[project.type]}
+                    {getProjectTypes(project)
+                      .map((type) => TYPE_LABELS[type])
+                      .join(' · ')}
                   </span>
                   <span className="tile-category">{project.categoryLabel}</span>
                   {project.images.length > 1 && (
@@ -357,7 +370,16 @@ export function ProjectsPage() {
                           forceUpdate();
                         }}
                       >
-                        <img src={img} alt={`Preview ${idx + 1}`} />
+                        <img
+                          src={img}
+                          alt={`Preview ${idx + 1}`}
+                          onLoad={(e) =>
+                            e.currentTarget.classList.toggle(
+                              'is-portrait',
+                              e.currentTarget.naturalHeight > e.currentTarget.naturalWidth,
+                            )
+                          }
+                        />
                       </div>
                     ))}
                   </div>

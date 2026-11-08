@@ -1,6 +1,9 @@
 export interface Project {
   id: string;
+  /** Tipo principal (define el color/etiqueta del tile) */
   type: ProjectType;
+  /** Todos los tipos del proyecto, usado por los filtros. Debe incluir `type` */
+  types?: ProjectType[];
   title: string;
   client: string;
   company?: string;
@@ -106,13 +109,34 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
       {
         id: 'sg-asthetix',
         type: 'landing',
-        title: 'SG Asthetix — Zona Fade',
+        types: ['landing', 'web'],
+        title: 'Zona Fade',
         client: 'SG Asthetix',
         date: 'Por confirmar',
         description:
-          'Sitio web para SG Asthetix con una sección dedicada a Zona Fade: presentación de servicios, galería visual y canales de contacto para reservas.',
-        technologies: ['Angular', 'TypeScript', 'SCSS'],
-        images: [],
+          'Sitio web de la barbería SG Asthetix (Zona Fade) desarrollado con Next.js y desplegado en Cloudflare. Presenta los servicios con precio y duración, reserva de turnos online, galería de cortes, equipo de barbers, locales con mapa, tienda de productos con carrito y un programa de fidelidad donde cada visita suma puntos canjeables por recompensas. Incluye contacto directo por WhatsApp y contenido multimedia gestionado en Cloudinary.',
+        technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Cloudinary', 'Cloudflare'],
+        images: [
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794109089/1_smmhan.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794109090/2_lcnu9s.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794109093/3_vxnsmv.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794109094/4_zftkp6.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794109074/5_zmamul.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794109075/6_rrigci.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794109080/7_eg8mkh.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794109076/8_cqjyoa.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794109077/9_cuvgli.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794109076/10_mra106.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794109078/11_yuxewu.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794109080/12_onjuja.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794109080/13_lwcsum.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794109081/14_whrdc9.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794109084/15_sijebi.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794109085/17_ob14zj.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794109089/18_xhpadc.png',
+        ],
+        currentImageIndex: 0,
+        liveUrl: 'https://sgaesthetix.solvegrades.workers.dev/home',
       },
       {
         id: 'mkpu-ecommerce',
@@ -192,11 +216,12 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
       {
         id: 'ocean-eye',
         type: 'app-mobile',
+        types: ['app-mobile', 'web'],
         title: 'OceanEyesApp',
         client: 'Proyecto Personal',
         date: 'Febrero 2026',
         description:
-          'Una Landing Page de una app movil para reportar pesca ilegal en tiempo real, orientada a pescadores y comunidades costeras del Perú. Permite enviar reportes anónimos con foto, video y geolocalización GPS, funciona en modo offline sincronizando al recuperar señal. Incluye monitoreo de floraciones algales (HABs), integración con entidades como IMARPE y DICAPI, e infraestructura con encriptación extremo a extremo.',
+          'Plataforma híbrida desarrollada para la Hackathon Ethereum Lima, enfocada en blockchain, para reportar pesca ilegal en tiempo real y orientada a pescadores y comunidades costeras del Perú. Permite enviar reportes anónimos con foto, video y geolocalización GPS, funciona en modo offline sincronizando al recuperar señal e incluye monitoreo de floraciones algales (HABs). Cada reporte verificado y las recompensas quedan registrados de forma inmutable y con prueba criptográfica en Arbitrum Sepolia, con wallet donde se acreditan los puntos por reportes verificados.',
         technologies: ['React', 'React Native', 'Expo', 'Firebase', 'Cloudflare', 'Cloudinary'],
         images: [
           'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794107527/1_fbmb5e.png',
@@ -292,9 +317,21 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         client: 'Universidad Privada del Norte',
         date: 'Por confirmar',
         description:
-          'Sistema de gestión de leads y prospectos para UPN, con seguimiento de contactos, estados y reportes.',
-        technologies: ['Angular', 'TypeScript', 'API Rest'],
-        images: [],
+          'Auki, el mentor IA de LEAD UPN para el Discover Day: una experiencia interactiva donde el visitante conversa con una mascota guía y, tras unas preguntas, descubre cuál de los cinco pilares del ecosistema LEAD es para él y cuál es su ruta. Incluye animaciones, fondo estelar, modo claro/oscuro, diseño responsive y captura de prospectos.',
+        technologies: ['Next.js', 'React', 'IA', 'TypeScript', 'Cloudinary', 'Cloudflare Pages'],
+        images: [
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794110030/1_cj3mj0.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794110026/2_iyeqde.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794110031/3_ftevn4.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794110027/4_htq7ct.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794110026/5_whdeib.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794110042/6_cbvuvb.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794110029/7_pr2lit.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794110029/8_onfzvb.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794110043/9_wglbsk.png',
+        ],
+        currentImageIndex: 0,
+        liveUrl: 'https://lead-discover-day-upn-site.pages.dev/',
       },
     ],
   },
