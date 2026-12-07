@@ -2,9 +2,9 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import { fileURLToPath } from 'node:url';
 
-// TODO: cambia este dominio por el definitivo de Cloudflare Pages cuando lo tengas.
+// Dominio definitivo de Cloudflare Pages.
 // Se usa para la URL canónica y para el sitemap si se añade más adelante.
-const site = 'https://jere792.github.io';
+const site = 'https://jere-dev.pages.dev';
 
 export default defineConfig({
   site,
