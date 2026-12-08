@@ -248,21 +248,10 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         images: [],
       },
       {
-        id: 'sg-technology',
-        type: 'landing',
-        title: 'SG Technology',
-        client: 'SG Technology',
-        date: 'Por confirmar',
-        description:
-          'Sitio web corporativo para SG Technology con presentación de servicios tecnológicos, casos y contacto.',
-        technologies: ['Astro', 'TypeScript', 'SCSS'],
-        images: [],
-      },
-      {
         id: 'solvegrades',
         type: 'landing',
         types: ['landing', 'web'],
-        title: 'Solvegrades',
+        title: 'Solvegrades Technology',
         client: 'Solvegrades Technology',
         date: '2026',
         description:
