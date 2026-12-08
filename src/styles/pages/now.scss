@@ -142,7 +142,7 @@
 }
 
 .ws-group { @include flex-col($gap: $space-3); margin-bottom: $space-6; &:last-child { margin-bottom: 0; } }
-.ws-cat { font-size: $fs-caption; color: $accent-yellow; text-transform: uppercase; letter-spacing: $ls-wider; }
+.ws-cat { display: inline-block; font-size: $fs-caption; color: $text-primary; background: $accent-yellow; border: 2px solid $border-default; padding: 0 6px; text-transform: uppercase; letter-spacing: $ls-wider; }
 .ws-items { @include flex-col($gap: 0); }
 
 .ws-item {
@@ -555,3 +555,148 @@
 }
 
 .volume-pct { font-family: $font-mono; font-size: $fs-micro; color: $text-tertiary; min-width: 28px; }
+
+/* ─── NEOBRUTALISM OVERRIDES ─────────────────────────────── */
+
+.music-btn {
+  border-radius: 0;
+  background: $bg-surface;
+  border: $border-thick;
+  box-shadow: $shadow-hard;
+  color: $text-primary;
+  animation: none;
+  &:hover {
+    background: $accent-yellow;
+    border-color: $border-default;
+    transform: translate(-2px, -2px);
+    box-shadow: $shadow-hard-lg;
+  }
+}
+
+.music-badge { background: transparent; }
+.badge-dot { border: 2px solid $border-default; border-radius: 0; }
+
+.now-card { border-top: 2px solid $border-default; }
+
+.label-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  border: 2px solid $border-default;
+  box-shadow: none !important;
+}
+
+.note-text {
+  border-left: 6px solid $accent-pink;
+  background: $bg-surface;
+  border-top: 2px solid $border-default;
+  border-right: 2px solid $border-default;
+  border-bottom: 2px solid $border-default;
+  padding: $space-4 $space-5;
+}
+
+.lr-bar {
+  height: 12px;
+  border: 2px solid $border-default;
+  border-radius: 0;
+  background: $bg-surface;
+}
+
+.lr-fill {
+  background: $accent-green;
+  border-radius: 0;
+}
+
+.lr-name { color: $text-primary; font-weight: $fw-bold; }
+
+.mood-row .mood-line {
+  border: 2px solid $border-default;
+  border-left: 8px solid $accent-pink;
+  background: $bg-surface;
+  border-radius: 0;
+}
+
+.ws-item:hover { background: $accent-yellow; }
+
+.modal-overlay { backdrop-filter: none; }
+
+.modal-player {
+  border: $border-thick;
+  border-radius: 0;
+  box-shadow: $shadow-hard-lg;
+}
+
+.modal-tab-bar { border-bottom: $border-thick; background: $accent-yellow; }
+
+.dot {
+  border: 2px solid $border-default;
+  border-radius: $radius-full;
+}
+
+.modal-close-btn {
+  border: 2px solid $border-default;
+  border-radius: 0;
+  &:hover { background: $accent-yellow; border-color: $border-default; color: $text-primary; }
+}
+
+.np-info {
+  background: $bg-surface;
+  border: 2px solid $border-default;
+  border-radius: 0;
+}
+
+.np-song { color: $text-primary; font-weight: $fw-bold; }
+.np-vinyl { border: 3px solid $border-default; }
+
+.ctrl-btn {
+  background: $bg-surface;
+  border: 2px solid $border-default;
+  border-radius: 0;
+  box-shadow: $shadow-hard-sm;
+  color: $text-primary;
+  &:hover { background: $accent-yellow; border-color: $border-default; color: $text-primary; }
+  &.play-btn {
+    background: $accent-green;
+    border-color: $border-default;
+    color: #FFFFFF;
+    &:hover { background: $accent-green; }
+  }
+}
+
+.progress-bar-track { height: 12px; border: 2px solid $border-default; background: $bg-surface; border-radius: 0; }
+.progress-bar-fill  { background: $accent-green; border-radius: 0; }
+.progress-bar-thumb { background: $text-primary; border: 2px solid $border-default; border-radius: 0; width: 14px; height: 18px; margin-top: -10px; }
+
+.lyrics-scroll {
+  background: $bg-surface;
+  border: 2px solid $border-default;
+  border-left: 8px solid $accent-green;
+  border-radius: 0;
+}
+
+.lyric-line.active { color: $text-primary; border-left: 3px solid $accent-green; font-weight: $fw-bold; }
+
+.track-row {
+  border-radius: 0;
+  &:not(:last-child) { border-bottom: 2px solid $border-default; }
+  &:hover { background: $bg-elevated; }
+  &.active { background: $accent-yellow; .track-song { color: $text-primary; } }
+}
+
+.track-genre {
+  background: $bg-surface;
+  border: 2px solid $border-default;
+  border-radius: 0;
+  color: $text-primary;
+  font-weight: $fw-bold;
+}
+
+.modal-status {
+  background: $accent-yellow;
+  border-top: $border-thick;
+  color: $text-primary;
+  font-weight: $fw-bold;
+  text-transform: uppercase;
+}
+
+.volume-slider { height: 10px; border: 2px solid $border-default; background: $bg-surface; border-radius: 0; }

@@ -1,10 +1,12 @@
+@use 'styles/variables' as *;
+
 .footer-container {
-  background: #0d1117;
+  background: $bg-base;
   padding: 3rem 2rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-top: 1px solid #30363d;
+  border-top: $border-thick;
 
   @media (max-width: 768px) {
     padding: 2rem 1rem;
@@ -13,21 +15,21 @@
   .terminal {
     width: 100%;
     max-width: 1400px;
-    background: #161b22;
-    border: 1px solid #30363d;
-    border-radius: 12px;
+    background: $bg-surface;
+    border: $border-thick;
+    border-radius: 0;
     overflow: hidden;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    box-shadow: $shadow-terminal;
+    font-family: $font-mono;
   }
 
   .terminal-header {
-    background: #0d1117;
+    background: $accent-yellow;
     padding: 0.75rem 1rem;
     display: flex;
     align-items: center;
     gap: 1rem;
-    border-bottom: 1px solid #30363d;
+    border-bottom: $border-thick;
   }
 
   .terminal-controls {
@@ -37,36 +39,32 @@
     .dot {
       width: 12px;
       height: 12px;
-      border-radius: 50%;
+      border-radius: $radius-full;
+      border: 2px solid $border-default;
 
-      &.red {
-        background: #ff5f56;
-      }
-
-      &.yellow {
-        background: #ffbd2e;
-      }
-
-      &.green {
-        background: #27c93f;
-      }
+      &.red    { background: #FF5F56; }
+      &.yellow { background: #FFBD2E; }
+      &.green  { background: #27C93F; }
     }
   }
 
   .terminal-title {
     flex: 1;
-    color: #8b949e;
+    color: $text-primary;
     font-size: 0.875rem;
+    font-weight: $fw-bold;
     text-align: center;
   }
 
   .terminal-badge {
-    background: #21262d;
-    color: #58a6ff;
-    padding: 0.25rem 0.75rem;
-    border-radius: 6px;
-    font-size: 0.75rem;
-    font-weight: 500;
+    background: $text-primary;
+    color: $bg-surface;
+    padding: 0.2rem 0.7rem;
+    border-radius: 0;
+    font-size: 0.72rem;
+    font-weight: $fw-bold;
+    text-transform: uppercase;
+    letter-spacing: $ls-wide;
   }
 
   .terminal-body {
@@ -93,12 +91,12 @@
   }
 
   .left-column {
-    border-right: 1px solid #30363d;
+    border-right: $border-thin;
     padding-right: 2rem;
 
     @media (max-width: 968px) {
       border-right: none;
-      border-bottom: 1px solid #30363d;
+      border-bottom: $border-thin;
       padding-right: 0;
       padding-bottom: 2rem;
     }
@@ -122,8 +120,8 @@
     margin-bottom: 1rem;
 
     .command {
-      color: #ffd700;
-      font-weight: 500;
+      color: $accent-blue;
+      font-weight: $fw-bold;
     }
   }
 
@@ -136,23 +134,24 @@
   }
 
   .output-comment {
-    color: #6e7681;
+    color: $text-tertiary;
     font-size: 0.85rem;
   }
 
   .output-info {
-    color: #58a6ff;
+    color: $accent-blue;
     font-size: 0.85rem;
+    font-weight: $fw-bold;
     margin: 0.5rem 0 !important;
   }
 
   .output-modified {
-    color: #6e7681;
+    color: $text-tertiary;
     font-size: 0.85rem;
 
     .modified-label {
-      color: #7ee787;
-      font-weight: 500;
+      color: $accent-green;
+      font-weight: $fw-bold;
     }
   }
 
@@ -160,96 +159,92 @@
     margin-top: 1.5rem;
 
     .prompt-line {
-      color: #c9d1d9;
+      color: $text-primary;
       display: flex;
       align-items: center;
       gap: 0.25rem;
     }
 
     .cursor {
-      color: #7ee787;
+      color: $accent-blue;
       animation: blink 1s infinite;
     }
   }
 
   .section-title {
-    color: #ffd700;
-    font-weight: bold;
+    color: $text-primary;
+    font-weight: $fw-black;
     margin-bottom: 0.75rem;
     text-transform: uppercase;
     font-size: 0.8rem;
-    letter-spacing: 0.5px;
+    letter-spacing: $ls-wider;
   }
 
   .config-line {
     margin: 0.4rem 0 0.4rem 1rem;
-    color: #c9d1d9;
+    color: $text-primary;
     font-size: 0.85rem;
   }
 
   .config-key {
-    color: #58a6ff;
-    font-weight: 500;
+    color: $accent-blue;
+    font-weight: $fw-bold;
   }
 
-  .highlight-red {
-    color: #ff7b72;
-    font-weight: 500;
-  }
-
-  .highlight-cyan {
-    color: #79c0ff;
-  }
-
-  .highlight-green {
-    color: #7ee787;
-  }
+  .highlight-red   { color: $accent-red;    font-weight: $fw-bold; }
+  .highlight-cyan  { color: $accent-blue;   font-weight: $fw-bold; }
+  .highlight-green { color: $accent-green;  font-weight: $fw-bold; }
 
   .terminal-footer {
     margin-top: 2rem;
     padding-top: 1.5rem;
-    border-top: 1px solid #30363d;
+    border-top: $border-thin;
 
     p {
-      color: #8b949e;
+      color: $text-secondary;
       font-size: 0.8rem;
       margin: 0.35rem 0;
     }
   }
 
   .terminal-status-bar {
-    background: #161b22;
-    border-top: 1px solid #30363d;
+    background: $bg-elevated;
+    border-top: $border-thick;
     padding: 0.5rem 1rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.75rem;
-    color: #c9d1d9;
+    font-size: 0.72rem;
+    font-weight: $fw-bold;
+    color: $text-primary;
+    text-transform: uppercase;
+    letter-spacing: $ls-wide;
 
     .status-left {
       display: flex;
       gap: 1rem;
+      align-items: center;
     }
 
     .status-mode {
-      padding: 0.25rem 0.75rem;
-      border-radius: 4px;
-      font-weight: 600;
+      padding: 0.2rem 0.7rem;
+      border: 2px solid $border-default;
+      border-radius: 0;
+      font-weight: $fw-bold;
 
       &.insert {
-        background: #238636;
-        color: #fff;
+        background: $accent-green;
+        color: #FFFFFF;
       }
     }
 
     .status-branch {
-      color: #8b949e;
-      font-weight: 500;
+      color: $text-primary;
+      font-weight: $fw-bold;
     }
 
     .status-right {
-      color: #8b949e;
+      color: $text-secondary;
 
       @media (max-width: 768px) {
         display: none;

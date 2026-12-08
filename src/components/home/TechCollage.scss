@@ -39,7 +39,7 @@
 .circle {
   position: absolute;
   border-radius: $radius-full;
-  border: 1px solid rgba($accent-blue, 0.07);
+  border: 2px dashed rgba(17, 17, 17, 0.18);
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -59,8 +59,8 @@
 }
 
 @keyframes circle-pulse {
-  from { opacity: 0.4; }
-  to   { opacity: 0.9; }
+  from { opacity: 0.45; }
+  to   { opacity: 1; }
 }
 
 .cross-lines {
@@ -73,10 +73,10 @@
   &::after {
     content: '';
     position: absolute;
-    background: rgba($accent-blue, 0.07);
+    background: rgba(17, 17, 17, 0.12);
   }
-  &::before { width: 1px;  top: 0;  bottom: 0; left: 50%; }
-  &::after  { height: 1px; left: 0; right: 0;  top: 50%;  }
+  &::before { width: 2px;  top: 0;  bottom: 0; left: 50%; }
+  &::after  { height: 2px; left: 0; right: 0;  top: 50%;  }
 }
 
 .center-node {
@@ -91,17 +91,16 @@
 }
 
 .cn-dot {
-  width: 6px;
-  height: 6px;
-  background: rgba($accent-blue, 0.5);
-  border-radius: $radius-full;
-  box-shadow: 0 0 10px rgba($accent-blue, 0.6);
+  width: 10px;
+  height: 10px;
+  background: $text-primary;
+  border-radius: 0;
   animation: dot-pulse 2s ease-in-out infinite;
 }
 
 @keyframes dot-pulse {
-  0%, 100% { transform: scale(1);   opacity: 0.6; }
-  50%       { transform: scale(1.7); opacity: 1;   }
+  0%, 100% { transform: scale(1);   opacity: 0.5; }
+  50%       { transform: scale(1.6); opacity: 1;   }
 }
 
 .card {
@@ -109,22 +108,17 @@
   width: var(--card-size);
   height: var(--card-size);
   transform: translate(-50%, -50%);
-  border-radius: 18px;
+  border-radius: 0;
   @include flex-col($gap: 5px);
   align-items: center;
   justify-content: center;
   cursor: pointer;
   animation: float-card ease-in-out infinite alternate;
 
-  background: rgba($text-white, 0.04);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba($text-white, 0.08);
-
-  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, black 38%, transparent 100%);
-  mask-image:         radial-gradient(ellipse 72% 72% at 50% 50%, black 38%, transparent 100%);
-
-  transition: $transition-bounce, box-shadow 0.3s, border-color 0.3s, background 0.3s;
+  background: $bg-surface;
+  border: $border-thick;
+  box-shadow: $shadow-card;
+  transition: $transition-bounce, box-shadow 0.2s, background 0.2s;
 
   i {
     display: block;
@@ -132,43 +126,43 @@
     line-height: 1;
     pointer-events: none;
     transition: $transition-base;
-    filter: brightness(0.88);
+    filter: none;
   }
 
   .card-name {
     font-size: 0.52rem;
-    color: rgba($text-white, 0.45);
+    color: $text-primary;
     font-family: $font-mono;
+    font-weight: $fw-bold;
     letter-spacing: $ls-tight;
     text-align: center;
     pointer-events: none;
-    transition: color 0.3s;
+    transition: color 0.2s;
     white-space: nowrap;
   }
 
   &.mobile {
-    border-radius: 10px;
+    border-radius: 0;
     gap: 0;
   }
 
+  @include md-down {
+    width: calc(var(--card-size) * 0.55);
+    height: calc(var(--card-size) * 0.55);
+    border-width: 2px;
+    box-shadow: $shadow-hard-sm;
+
+    i { font-size: calc(var(--icon-size) * 0.6); }
+    .card-name { display: none; }
+  }
+
   &:hover {
-    -webkit-mask-image: none;
-    mask-image: none;
-    background: rgba($text-white, 0.10);
-    border-color: var(--glow, rgba($text-white, 0.3));
-    box-shadow:
-      0 0 22px var(--glow, rgba($text-white, 0.2)),
-      $shadow-card-dark,
-      inset 0 1px 0 rgba($text-white, 0.08);
-    transform: translate(-50%, -50%) scale(1.18) !important;
+    background: $accent-yellow;
+    box-shadow: $shadow-hard-lg;
+    transform: translate(-50%, -50%) scale(1.15) !important;
     z-index: $z-lightbox !important;
 
-    i {
-      transform: scale(1.12);
-      filter: brightness(1.25) drop-shadow(0 0 8px var(--glow, #fff));
-    }
-
-    .card-name { color: rgba($text-white, 0.95); }
+    i { transform: scale(1.1); }
   }
 }
 

@@ -1,49 +1,50 @@
-// ─── COLORS: Backgrounds ────────────────────────────────────
-$bg-base:        #0d1117;
-$bg-surface:     #161b22;
-$bg-elevated:    #21262d;
-$bg-overlay:     #0d1117;
-$bg-header:      #1e1e1e;
-$bg-navbar:      #1e1e1e;
+// ─── NEOBRUTALISM: COLORS — Backgrounds ─────────────────────
+$bg-base:        #FFF8E7; // crema
+$bg-surface:     #FFFFFF;
+$bg-elevated:    #FFE9A8; // amarillo pálido
+$bg-overlay:     #FFF8E7;
+$bg-header:      #FFD93D;
+$bg-navbar:      #FFFFFF;
 
-// ─── COLORS: Borders ────────────────────────────────────────
-$border-default: #30363d;
-$border-subtle:  #21262d;
-$border-navbar:  #334155;
-$border-dark:    #1a2030;
+// ─── NEOBRUTALISM: COLORS — Borders ────────────────────────
+$border-default: #111111;
+$border-subtle:  #111111;
+$border-navbar:  #111111;
+$border-dark:    #111111;
 
-// ─── COLORS: Text ───────────────────────────────────────────
-$text-primary:   #c9d1d9;
-$text-secondary: #8b949e;
-$text-tertiary:  #6e7681;
-$text-white:     #ffffff;
+// ─── NEOBRUTALISM: COLORS — Text ───────────────────────────
+$text-primary:   #111111;
+$text-secondary: #2F2F2F;
+$text-tertiary:  #5A5A5A;
+$text-white:     #111111; // compat: texto sobre fondos claros
 
-// ─── COLORS: Accents ────────────────────────────────────────
-$accent-blue:    #58a6ff;
-$accent-blue-lt: #79c0ff;
-$accent-green:   #7ee787;
-$accent-yellow:  #ffd700;
-$accent-red:     #ff7b72;
-$accent-pink:    #e10098;
+// ─── NEOBRUTALISM: COLORS — Accents ────────────────────────
+$accent-blue:    #2F6BFF; // azul eléctrico
+$accent-blue-lt: #1D4ED8;
+$accent-green:   #008A4B;
+$accent-yellow:  #FFC107;
+$accent-red:     #E11D48;
+$accent-pink:    #D91E7A;
 
-// ─── COLORS: UI Semantic ────────────────────────────────────
-$color-success:  #238636;
+// ─── NEOBRUTALISM: COLORS — UI Semantic ────────────────────
+$color-success:  #008A4B;
 $color-info:     $accent-blue;
 $color-warning:  $accent-yellow;
 $color-error:    $accent-red;
 
-// ─── COLORS: Gradients ──────────────────────────────────────
-$gradient-hero:      linear-gradient(135deg, #2e5684 0%, #2f6c8f 100%);
-$gradient-border:    linear-gradient(135deg, #2e5684, #7ee787, #58a6ff);
-$gradient-card-bg:   linear-gradient(135deg, #161b22, #0d1117);
-$gradient-rotate:    conic-gradient(from 0deg, $accent-blue, $accent-green, $accent-blue);
+// ─── NEOBRUTALISM: Gradients → planos ──────────────────────
+$gradient-hero:      $text-primary;
+$gradient-border:    $accent-yellow;
+$gradient-card-bg:   $bg-surface;
+$gradient-rotate:    $accent-yellow;
 
 // ─── TYPOGRAPHY: Font Families ──────────────────────────────
-$font-mono:  'Courier New', 'Consolas', 'Monaco', monospace;
-$font-sans:  'Segoe UI', system-ui, sans-serif;
+$font-display: 'Archivo Black', 'Arial Black', 'Segoe UI', sans-serif;
+$font-mono:    'Space Mono', 'Courier New', monospace;
+$font-sans:    'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
 
 // ─── TYPOGRAPHY: Font Sizes ─────────────────────────────────
-$fs-hero:    clamp(2.5rem, 6vw, 3.5rem);
+$fs-hero:    clamp(2.6rem, 6vw, 4rem);
 $fs-h1:      2.5rem;
 $fs-h2:      2rem;
 $fs-h3:      1.75rem;
@@ -64,18 +65,19 @@ $fw-normal:  400;
 $fw-medium:  500;
 $fw-semibold: 600;
 $fw-bold:    700;
+$fw-black:   900;
 
 // ─── TYPOGRAPHY: Line Heights ───────────────────────────────
-$lh-tight:   1.2;
-$lh-normal:  1.7;
-$lh-relaxed: 1.8;
+$lh-tight:   1.15;
+$lh-normal:  1.65;
+$lh-relaxed: 1.75;
 
 // ─── TYPOGRAPHY: Letter Spacing ─────────────────────────────
-$ls-tight:  0.3px;
-$ls-normal: 0.5px;
-$ls-wide:   1px;
-$ls-wider:  2px;
-$ls-widest: 4px;
+$ls-tight:  -0.5px;
+$ls-normal: 0.3px;
+$ls-wide:   0.8px;
+$ls-wider:  1.5px;
+$ls-widest: 2.5px;
 
 // ─── SPACING ────────────────────────────────────────────────
 $space-1:  0.25rem;
@@ -90,24 +92,31 @@ $space-12: 3rem;
 $space-16: 4rem;
 $space-32: 8rem;
 
-// ─── BORDER RADIUS ──────────────────────────────────────────
-$radius-sm:   6px;
-$radius-md:   8px;
-$radius-lg:   12px;
-$radius-xl:   20px;
+// ─── BORDER RADIUS: bloques limpios ─────────────────────────
+$radius-sm:   0;
+$radius-md:   0;
+$radius-lg:   0;
+$radius-xl:   0;
 $radius-full: 50%;
 
-// ─── SHADOWS ────────────────────────────────────────────────
-$shadow-card:       0 8px 24px rgba(88, 166, 255, 0.15);
-$shadow-card-dark:  0 8px 32px rgba(0, 0, 0, 0.5);
-$shadow-glow-blue:  0 0 20px rgba(88, 166, 255, 0.3);
-$shadow-glow-sm:    0 0 12px rgba(88, 166, 255, 0.35);
-$shadow-terminal:   0 8px 32px rgba(0, 0, 0, 0.5);
+// ─── BORDERS ────────────────────────────────────────────────
+$border-thick: 3px solid $border-default;
+$border-thin:  2px solid $border-default;
+
+// ─── SHADOWS: duras, sin blur ───────────────────────────────
+$shadow-card:       5px 5px 0 $border-default;
+$shadow-card-dark:  6px 6px 0 $border-default;
+$shadow-glow-blue:  4px 4px 0 $border-default;
+$shadow-glow-sm:    3px 3px 0 $border-default;
+$shadow-terminal:   8px 8px 0 $border-default;
+$shadow-hard:       4px 4px 0 $border-default;
+$shadow-hard-lg:    8px 8px 0 $border-default;
+$shadow-hard-sm:    2px 2px 0 $border-default;
 
 // ─── TRANSITIONS ────────────────────────────────────────────
-$transition-fast:   all 0.2s ease;
-$transition-base:   all 0.3s ease;
-$transition-bounce: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+$transition-fast:   all 0.12s ease;
+$transition-base:   all 0.16s ease;
+$transition-bounce: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 
 // ─── BREAKPOINTS ────────────────────────────────────────────
 $bp-xl:  1200px;
@@ -126,4 +135,4 @@ $z-lightbox: 9999;
 $max-width:        1400px;
 $navbar-height:    50px;
 $header-height:    30px;
-$content-offset:   80px;
+$content-offset:   90px;

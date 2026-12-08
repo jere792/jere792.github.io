@@ -16,15 +16,29 @@ html {
 body {
   background-color: $bg-base;
   color: $text-primary;
-  font-family: $font-mono;
+  font-family: $font-sans;
+  font-weight: $fw-medium;
   line-height: $lh-normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-display;
+  font-weight: $fw-black;
+  letter-spacing: $ls-tight;
+  line-height: $lh-tight;
+}
+
+::selection {
+  background: $accent-yellow;
+  color: $text-primary;
+}
+
 a {
   color: $accent-blue;
+  font-weight: $fw-bold;
   text-decoration: none;
   transition: $transition-fast;
   &:hover { color: $accent-blue-lt; }
@@ -35,9 +49,10 @@ img {
   display: block;
 }
 
-button {
+button, input, textarea, select {
   cursor: pointer;
   font-family: inherit;
+  color: inherit;
   border: none;
   background: none;
 }
@@ -141,15 +156,16 @@ ul, ol { list-style: none; }
     width: 12px;
     height: 12px;
     border-radius: $radius-full;
-    &.red    { background: #ff5f56; }
-    &.yellow { background: #ffbd2e; }
-    &.green  { background: #27c93f; }
+    border: 2px solid $border-default;
+    &.red    { background: #FF5F56; }
+    &.yellow { background: #FFBD2E; }
+    &.green  { background: #27C93F; }
   }
 }
 
 @keyframes pulse {
   0%, 100% { opacity: 1; }
-  50%       { opacity: 0.5; }
+  50%       { opacity: 0.4; }
 }
 
 @keyframes blink {
@@ -183,10 +199,10 @@ ul, ol { list-style: none; }
 .anim-slide-up { animation: slideUp 0.4s ease; }
 .anim-float    { animation: float 3s ease-in-out infinite alternate; }
 
-::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar       { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: $bg-base; }
 ::-webkit-scrollbar-thumb {
   background: $border-default;
-  border-radius: $radius-full;
+  border-radius: 0;
   &:hover { background: $accent-blue; }
 }

@@ -216,3 +216,48 @@
   i { color: $accent-blue; font-size: $fs-ui-sm; }
   @include md-down { gap: $space-4; font-size: $fs-micro; }
 }
+/* ─── NEOBRUTALISM OVERRIDES ─────────────────────────────── */
+
+.terminal-button {
+  border: 2px solid $border-default;
+  border-radius: $radius-full;
+}
+
+.terminal-title {
+  color: $text-primary;
+  font-weight: $fw-bold;
+  text-transform: uppercase;
+  letter-spacing: $ls-normal;
+}
+
+.terminal-output { border-left: 3px solid $border-default; }
+
+.json-output .json-string { color: $accent-blue-lt; }
+.json-output .json-key    { color: $accent-blue; }
+.json-output .json-array  { color: $accent-green; }
+
+.social-link {
+  background: $bg-surface;
+  border: 2px solid $border-default;
+  border-radius: 0;
+  box-shadow: $shadow-hard-sm;
+  &:hover {
+    background: $accent-yellow;
+    border-color: $border-default;
+    transform: translate(-2px, -2px);
+    box-shadow: $shadow-hard;
+    .social-name { color: $text-primary; }
+  }
+}
+
+.social-name { font-family: $font-display; font-weight: $fw-black; text-transform: uppercase; }
+
+.contact-note {
+  background: $bg-elevated;
+  border: 2px solid $border-default;
+  border-radius: 0;
+  box-shadow: $shadow-hard-sm;
+}
+
+.social-card { box-shadow: $shadow-card; }
+.social-title { font-family: $font-display; font-weight: $fw-black; text-transform: uppercase; }

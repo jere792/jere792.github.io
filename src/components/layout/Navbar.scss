@@ -1,8 +1,10 @@
+@use 'styles/variables' as *;
+
 .code-navbar {
-  background: #1E1E1E;
-  border-bottom: 1px solid #334155;
+  background: $bg-navbar;
+  border-bottom: $border-thick;
   position: fixed;
-  top: 30px;
+  top: 34px;
   left: 0;
   right: 0;
   width: 100%;
@@ -12,10 +14,10 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  
+
   scrollbar-width: none;
   -ms-overflow-style: none;
-  
+
   &::-webkit-scrollbar {
     display: none;
   }
@@ -33,16 +35,16 @@
 .nav-tab {
   flex-shrink: 0;
   position: relative;
-  
+
   &:not(:last-child)::after {
     content: '';
     position: absolute;
     right: 0;
     top: 50%;
     transform: translateY(-50%);
-    height: 60%;
-    width: 1px;
-    background: #334155;
+    height: 55%;
+    width: 3px;
+    background: $border-default;
   }
 }
 
@@ -51,38 +53,40 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
-  color: #94a3b8;
+  color: $text-primary;
   text-decoration: none;
-  font-size: 0.875rem;
-  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-  transition: all 0.2s ease;
+  font-size: 0.85rem;
+  font-family: $font-mono;
+  font-weight: $fw-bold;
+  text-transform: uppercase;
+  letter-spacing: $ls-normal;
+  transition: $transition-base;
   white-space: nowrap;
   background: transparent;
-  border-bottom: 2px solid transparent;
-  
+  border-bottom: 0;
+
   i {
     font-size: 1.2rem;
     display: flex;
     align-items: center;
   }
-  
+
   &:hover {
-    background: #334155;
-    color: #e2e8f0;
+    background: $accent-yellow;
+    color: $text-primary;
   }
-  
+
   &.active {
-    background: #282b33;
-    color: #7c9fc9;
-    border-bottom-color: #60a5fa;
+    background: $text-primary;
+    color: $bg-surface;
   }
 }
 
 @media (max-width: 768px) {
   .tab-link {
     padding: 0.65rem 1.25rem;
-    font-size: 0.8rem;
-    
+    font-size: 0.75rem;
+
     i {
       font-size: 1.1rem;
     }
@@ -92,9 +96,9 @@
 @media (max-width: 480px) {
   .tab-link {
     padding: 0.6rem 1rem;
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     gap: 0.4rem;
-    
+
     i {
       font-size: 1rem;
     }

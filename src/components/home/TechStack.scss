@@ -18,17 +18,23 @@
   gap: $space-2;
   font-family: $font-mono;
   font-size: $fs-caption;
-  color: $accent-blue;
+  font-weight: $fw-bold;
+  color: $text-primary;
+  background: $accent-yellow;
+  border: $border-thin;
+  padding: 2px $space-3;
   text-transform: uppercase;
-  letter-spacing: $ls-widest;
+  letter-spacing: $ls-wider;
   i { font-size: $fs-caption; }
 }
 
 .section-heading {
   font-size: $fs-h1;
-  font-weight: $fw-bold;
+  font-weight: $fw-black;
   color: $text-primary;
-  font-family: $font-mono;
+  font-family: $font-display;
+  text-transform: uppercase;
+  letter-spacing: $ls-tight;
   margin: 0;
   line-height: $lh-tight;
   @include md-down { font-size: $fs-h2; }
@@ -70,8 +76,12 @@
 }
 
 .highlight {
-  color: $accent-blue;
-  font-weight: $fw-medium;
+  color: $text-primary;
+  font-weight: $fw-bold;
+  background: $accent-yellow;
+  padding: 0 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .categories {
@@ -81,26 +91,28 @@
 
 .category {
   display: grid;
-  grid-template-columns: 10px 90px 1fr;
+  grid-template-columns: 12px 90px 1fr;
   align-items: center;
   gap: $space-3;
 }
 
 .cat-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: $radius-full;
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  border: 2px solid $border-default;
   flex-shrink: 0;
-  &.frontend { background: $accent-blue;   box-shadow: 0 0 6px $accent-blue;   }
-  &.backend  { background: $accent-green;  box-shadow: 0 0 6px $accent-green;  }
-  &.database { background: $accent-yellow; box-shadow: 0 0 6px $accent-yellow; }
-  &.tools    { background: $accent-pink;   box-shadow: 0 0 6px $accent-pink;   }
+  &.frontend { background: $accent-blue;   }
+  &.backend  { background: $accent-green;  }
+  &.database { background: $accent-yellow; }
+  &.tools    { background: $accent-pink;   }
 }
 
 .cat-label {
   font-family: $font-mono;
   font-size: $fs-ui-sm;
-  font-weight: $fw-medium;
+  font-weight: $fw-bold;
+  text-transform: uppercase;
   color: $text-primary;
 }
 
@@ -114,13 +126,14 @@
   display: inline-flex;
   align-items: center;
   gap: $space-1;
-  background: $bg-elevated;
-  border: 1px solid $border-default;
-  color: $text-secondary;
-  padding: 2px $space-2;
-  border-radius: $radius-md;
+  background: $bg-surface;
+  border: 2px solid $border-default;
+  color: $text-primary;
+  padding: 1px $space-2;
+  border-radius: 0;
   font-family: $font-mono;
   font-size: $fs-caption;
+  font-weight: $fw-bold;
   transition: $transition-base;
 
   i {
@@ -128,8 +141,8 @@
   }
 
   &:hover {
-    border-color: $accent-blue;
-    color: $text-primary;
-    transform: translateY(-1px);
+    background: $accent-yellow;
+    transform: translate(-1px, -1px);
+    box-shadow: $shadow-hard-sm;
   }
 }
