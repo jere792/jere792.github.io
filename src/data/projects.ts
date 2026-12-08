@@ -307,15 +307,16 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
       },
       {
         id: 'guardaya',
-        type: 'web',
+        type: 'app-mobile',
+        types: ['app-mobile'],
         title: 'Guardaya',
         client: 'Por confirmar',
         date: 'Por confirmar',
         description:
-          'Plataforma web para la gestión operativa de Guardaya, con módulos administrativos y seguimiento de información. Actualmente en beta, con mejoras en implementación.',
+          'App móvil (Flutter) para negocios que cobran con Yape/Plin: registra ventas con OCR de comprobantes, gestiona clientes, productos y reportes, y funciona offline con sincronización.',
         detailDescription:
-          'Guardaya es una plataforma web para la gestión operativa de la empresa: centraliza módulos administrativos, el registro y seguimiento de información, y tareas del día a día que antes se repartían entre hojas de cálculo y procesos manuales.\n\nEl proyecto se encuentra actualmente en beta. La base funcional está operativa y se continúan implementando mejoras en la experiencia de usuario, validaciones, reportes y flujos internos, incorporando el feedback de los primeros usuarios.\n\nEl frontend está construido con Angular y TypeScript sobre una API REST, con una estructura modular pensada para crecer por funcionalidades y mantener el código ordenado a medida que se suman nuevos módulos.\n\nEl siguiente paso es consolidar la fase beta, pulir los flujos críticos y ampliar la cobertura de pruebas antes de la puesta en producción completa.',
-        technologies: ['Angular', 'TypeScript', 'API Rest'],
+          'GuardaYa es una app móvil (SaaS multitenant) pensada para los negocios peruanos que cobran por Yape o Plin: en lugar de perder comprobantes entre chats de WhatsApp, el cajero fotografía el pago y la app registra la venta automáticamente con cliente, monto, fecha y tipo de transferencia.\n\nEl núcleo es un OCR dual. Sin internet se usa Google ML Kit en el propio teléfono, con expresiones regulares adaptadas a los comprobantes peruanos; con conexión se recurre a Gemini AI, que devuelve los datos estructurados y mejora la precisión. El cambio entre ambos modos es automático y el usuario puede corregir cualquier campo antes de guardar.\n\nLa app está diseñada offline-first: si se cae la red, la venta se guarda en SQLite con un correlativo temporal y se sincroniza después; al volver la conexión se envían las ventas pendientes y se asignan los correlativos definitivos. La sesión se mantiene activa hasta siete días sin reconectar.\n\nLa arquitectura sigue Clean Architecture con Flutter y Riverpod, navegación con go_router y control de roles (super administrador, administrador y empleado). Incluye dashboard, registro y búsqueda de ventas, clientes, productos, categorías, empresas, empleados, usuarios y reportes.\n\nEl proyecto se encuentra en beta: el flujo principal de ventas y el OCR ya funcionan, y se continúan implementando mejoras en reportes, validaciones y experiencia de uso con el feedback de los primeros negocios.',
+        technologies: ['Flutter', 'Dart', 'Riverpod', 'Clean Architecture', 'SQLite', 'Google ML Kit', 'Gemini AI', 'go_router'],
         images: [
           'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796698337/1_gvxw7r.jpg',
         ],
