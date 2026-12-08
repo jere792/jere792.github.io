@@ -239,6 +239,31 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         technologies: ['Astro', 'TypeScript', 'SCSS'],
         images: [],
       },
+      {
+        id: 'solvegrades',
+        type: 'landing',
+        types: ['landing', 'web'],
+        title: 'Solvegrades',
+        client: 'Solvegrades Technology',
+        date: '2026',
+        description:
+          'Landing corporativa de Solvegrades Technology: servicios de e-commerce, sistemas de gestión, apps móviles y software a medida, casos de estudio, proceso de trabajo y contacto. Bilingüe español/inglés y desplegada en Cloudflare.',
+        detailDescription:
+          'Solvegrades es el sitio corporativo de Solvegrades Technology, una startup B2B de desarrollo de software con base en Lima. La web presenta qué hace la empresa, los servicios que ofrece y casos reales, y guía al visitante hacia el contacto con un CTA claro: "Empezar proyecto".\n\nLa página de inicio combina una propuesta de valor directa con bloques de servicios (webs corporativas, tiendas online, ERP/CRM, apps móviles y software a medida), un caso destacado (SG ERP), una selección de proyectos y el proceso de trabajo en cuatro pasos: entender, diseñar, construir y evolucionar. A ello se suman secciones de nosotros, preguntas frecuentes y contacto.\n\nEl sitio es bilingüe español/inglés con un selector de idioma persistente, navegación con transiciones entre páginas y un diseño propio con estética de terminal y guiños de código. El contenido está preparado para SEO: metadatos por página, etiquetas hreflang, Open Graph y textos orientados a servicios concretos.\n\nEstá construido con Astro y TypeScript, con estilos propios, imágenes optimizadas en Cloudinary y despliegue en Cloudflare para lograr cargas rápidas.',
+        technologies: ['Astro', 'TypeScript', 'SCSS', 'Cloudinary', 'Cloudflare'],
+        images: [
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796704016/1_q3bhnp.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796704010/2_cii6ye.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796703935/3_fehwuy.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796703973/4_np5nyj.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796703936/5_kovdkf.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796703940/6_enhiot.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796704019/7_tu4zrz.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796704013/8_liqetd.png',
+        ],
+        currentImageIndex: 0,
+        liveUrl: 'https://solvegrades.com/',
+      },
     ],
   },
   {
