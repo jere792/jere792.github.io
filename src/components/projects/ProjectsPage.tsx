@@ -196,17 +196,27 @@ export function ProjectsPage() {
                   className={`tile-media ${project.images.length === 0 ? 'tile-media-empty' : ''}`}
                 >
                   {project.images.length > 0 ? (
-                    <img
-                      src={getCurrentImage(project)}
-                      alt={project.title}
-                      onLoad={(e) =>
-                        e.currentTarget.classList.toggle(
-                          'is-portrait',
-                          e.currentTarget.naturalHeight > e.currentTarget.naturalWidth,
-                        )
-                      }
-                      loading="lazy"
-                    />
+                    <>
+                      <img
+                        src={getCurrentImage(project)}
+                        alt=""
+                        aria-hidden="true"
+                        className="tile-bg"
+                        loading="lazy"
+                      />
+                      <img
+                        src={getCurrentImage(project)}
+                        alt={project.title}
+                        className="tile-img"
+                        onLoad={(e) =>
+                          e.currentTarget.classList.toggle(
+                            'is-portrait',
+                            e.currentTarget.naturalHeight > e.currentTarget.naturalWidth,
+                          )
+                        }
+                        loading="lazy"
+                      />
+                    </>
                   ) : (
                     <div className="image-placeholder">
                       <i className="pi pi-image"></i>
