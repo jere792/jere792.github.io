@@ -1241,3 +1241,25 @@
   border: 2px dashed $border-default;
   i { color: $accent-blue; }
 }
+
+/* ─── TARJETA: enlace a la subruta de detalle ───────────── */
+
+.project-tile { position: relative; }
+
+.tile-detail-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.tile-actions {
+  position: relative;
+  z-index: 2;
+}
+
+.tile-detail-link:focus-visible {
+  outline: 2px solid $accent-blue;
+  outline-offset: 3px;
+}

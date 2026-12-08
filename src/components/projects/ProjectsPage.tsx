@@ -1,25 +1,13 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import {
   PROJECT_SECTIONS,
+  TYPE_LABELS,
+  CATEGORY_LABELS,
   type Project,
   type ProjectCategory,
   type ProjectSection,
   type ProjectType,
 } from '@/data/projects';
-
-const TYPE_LABELS: Record<ProjectType, string> = {
-  erp: 'ERP',
-  landing: 'Landing',
-  ecommerce: 'E-commerce',
-  'app-mobile': 'App Mobile',
-  web: 'Web',
-};
-
-const CATEGORY_LABELS: Record<ProjectCategory, string> = {
-  business: 'Empresarial',
-  personal: 'Personal',
-  university: 'Universitario',
-};
 
 type ProjectWithContext = Project & {
   category: ProjectCategory;
@@ -138,6 +126,15 @@ export function ProjectsPage() {
     clearControlsTimer();
   }, []);
 
+  useEffect(() => {
+    if (!lightboxProject) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeLightbox();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxProject, closeLightbox]);
+
   const resetControlsTimer = useCallback(() => {
     if (showControls) {
       startControlsTimer();
@@ -190,6 +187,11 @@ export function ProjectsPage() {
                 id={`project-${project.id}`}
                 className={`project-tile tile-${project.type} category-${project.category}`}
               >
+                <a
+                  className="tile-detail-link"
+                  href={`/projects/${project.id}/`}
+                  aria-label={`Ver detalle de ${project.title}`}
+                ></a>
                 <div
                   className={`tile-media ${project.images.length === 0 ? 'tile-media-empty' : ''}`}
                 >
@@ -197,7 +199,6 @@ export function ProjectsPage() {
                     <img
                       src={getCurrentImage(project)}
                       alt={project.title}
-                      onClick={() => openLightbox(project)}
                       onLoad={(e) =>
                         e.currentTarget.classList.toggle(
                           'is-portrait',
@@ -252,6 +253,7 @@ export function ProjectsPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           className="project-link link-live"
+                          onClick={(event) => event.stopPropagation()}
                         >
                           <i className="pi pi-external-link"></i>
                           Ver proyecto
@@ -260,7 +262,10 @@ export function ProjectsPage() {
                       {project.videoUrl && (
                         <button
                           className="project-link link-video"
-                          onClick={() => openVideoOrModal(project.videoUrl!)}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            openVideoOrModal(project.videoUrl!);
+                          }}
                         >
                           <i className="pi pi-play-circle"></i>
                           Ver demo
@@ -269,7 +274,10 @@ export function ProjectsPage() {
                       {project.images.length > 0 && (
                         <button
                           className="project-link link-gallery"
-                          onClick={() => openLightbox(project)}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            openLightbox(project);
+                          }}
                         >
                           <i className="pi pi-images"></i>
                           Ver imágenes

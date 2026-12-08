@@ -1,0 +1,160 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import ProjectCarousel from '@/components/projects/ProjectCarousel';
+import {
+  PROJECT_SECTIONS,
+  CATEGORY_LABELS,
+  TYPE_LABELS,
+  type Project,
+  type ProjectCategory,
+} from '@/data/projects';
+import '@/styles/pages/projects.scss';
+import '@/styles/pages/project-detail.scss';
+
+export function getStaticPaths() {
+  return PROJECT_SECTIONS.flatMap((section) =>
+    section.projects.map((project) => ({
+      params: { slug: project.id },
+      props: { project, category: section.category },
+    })),
+  );
+}
+
+interface Props {
+  project: Project;
+  category: ProjectCategory;
+}
+
+const { project, category } = Astro.props;
+
+const types = [project.type, ...(project.types ?? [])].filter(
+  (value, index, list) => list.indexOf(value) === index,
+);
+const typeLabel = types.map((type) => TYPE_LABELS[type]).join(' · ');
+const categoryLabel = CATEGORY_LABELS[category];
+const detailText = project.detailDescription ?? project.description;
+const paragraphs = detailText.split(/\n\s*\n/);
+---
+
+<Layout title={`${project.title} | Proyectos | Jeremy Anton`} description={project.description}>
+  <div class="projects-container detail-page">
+    <div class="code-editor">
+      <div class="line-numbers">
+        {Array.from({ length: 45 }, (_, i) => <span>{i + 1}</span>)}
+      </div>
+      <div class="code-content">
+        <a class="pd-back" href="/projects/">
+          <i class="pi pi-arrow-left"></i>
+          Volver a proyectos
+        </a>
+
+        <header class="pd-head">
+          <div class="pd-layout">
+            <div class="pd-info">
+              <div class="pd-meta">
+                <span class={`tile-type type-${project.type}`}>{typeLabel}</span>
+                <span class="tile-category">{categoryLabel}</span>
+                <span class="pd-meta-item">{project.client}</span>
+                <span class="pd-meta-item">{project.date}</span>
+              </div>
+
+              <h1 class="pd-title">{project.title}</h1>
+              <div class="pd-desc">
+                {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+              </div>
+
+              <div class="tech-badges">
+                {project.technologies.map((tech) => <span class="tech-badge">{tech}</span>)}
+              </div>
+
+              {(project.liveUrl || project.videoUrl) && (
+                <div class="pd-actions">
+                  {project.liveUrl && (
+                    <a
+                      class="project-link link-live"
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <i class="pi pi-external-link"></i>
+                      Ver proyecto
+                    </a>
+                  )}
+                  {project.videoUrl && (
+                    <a
+                      class="project-link link-video"
+                      href={project.videoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <i class="pi pi-play-circle"></i>
+                      Ver demo
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <section class="pd-gallery-section">
+              <h2 class="pd-section-title">
+                <i class="pi pi-images"></i>
+                Galería
+              </h2>
+
+              {project.images.length > 0 ? (
+                <ProjectCarousel client:load images={project.images} title={project.title} />
+              ) : (
+                <p class="pd-empty">Imágenes referenciales próximamente.</p>
+              )}
+            </section>
+          </div>
+        </header>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div class="status-left">
+        <span><i class="pi pi-code"></i> {project.id}.proj</span>
+        <span><i class="pi pi-tag"></i> {project.client}</span>
+      </div>
+      <div class="status-right">
+        <span>{project.images.length} imágenes</span>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const editor = document.querySelector('.detail-page .code-editor');
+      const col = document.querySelector('.detail-page .line-numbers');
+      if (!editor || !col) return;
+
+      const render = () => {
+        if (getComputedStyle(col).display === 'none') return;
+
+        const colStyle = getComputedStyle(col);
+        const lineHeight = parseFloat(colStyle.lineHeight) || 24;
+        const padding = parseFloat(colStyle.paddingTop) + parseFloat(colStyle.paddingBottom);
+        const height = editor.getBoundingClientRect().height;
+        const count = Math.max(1, Math.ceil((height - padding) / lineHeight));
+
+        if (col.childElementCount === count) return;
+        col.innerHTML = Array.from({ length: count }, (_, i) => `<span>${i + 1}</span>`).join('');
+      };
+
+      let frame = 0;
+      const schedule = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(render);
+      };
+
+      schedule();
+      window.addEventListener('load', schedule);
+      window.addEventListener('resize', schedule);
+
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(schedule).observe(editor);
+      }
+    })();
+  </script>
+</Layout>

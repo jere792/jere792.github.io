@@ -10,6 +10,8 @@ export interface Project {
   ruc?: string;
   date: string;
   description: string;
+  /** Texto largo solo para la página de detalle */
+  detailDescription?: string;
   technologies: string[];
   images: string[];
   currentImageIndex?: number;
@@ -20,6 +22,20 @@ export interface Project {
 export type ProjectCategory = 'business' | 'personal' | 'university';
 
 export type ProjectType = 'erp' | 'landing' | 'ecommerce' | 'app-mobile' | 'web';
+
+export const TYPE_LABELS: Record<ProjectType, string> = {
+  erp: 'ERP',
+  landing: 'Landing',
+  ecommerce: 'E-commerce',
+  'app-mobile': 'App Mobile',
+  web: 'Web',
+};
+
+export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
+  business: 'Empresarial',
+  personal: 'Personal',
+  university: 'Universitario',
+};
 
 export interface ProjectSection {
   category: ProjectCategory;
@@ -115,6 +131,8 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         date: 'Por confirmar',
         description:
           'Sitio web de la barbería SG Asthetix (Zona Fade) desarrollado con Next.js y desplegado en Cloudflare. Presenta los servicios con precio y duración, reserva de turnos online, galería de cortes, equipo de barbers, locales con mapa, tienda de productos con carrito y un programa de fidelidad donde cada visita suma puntos canjeables por recompensas. Incluye contacto directo por WhatsApp y contenido multimedia gestionado en Cloudinary.',
+        detailDescription:
+          'Zona Fade es la web de la barbería SG Asthetix: una carta de presentación digital pensada para convertir visitas en reservas y clientes recurrentes. El sitio reúne los servicios con precio y duración, el equipo de barbers, la galería de cortes, los locales con mapa y el contacto directo por WhatsApp.\n\nLa reserva de turnos online es el eje del proyecto: el usuario elige servicio y barber, consulta disponibilidad y confirma en pocos pasos. A ello se suman una tienda de productos con carrito y un programa de fidelidad donde cada visita acumula puntos canjeables por recompensas, incentivando la recurrencia.\n\nLa interfaz está construida con Next.js, TypeScript y Tailwind CSS, desplegada en Cloudflare para lograr cargas rápidas en móvil. Todo el contenido multimedia (fotos de cortes, locales y productos) se gestiona desde Cloudinary, con optimización automática de formatos y tamaños.\n\nEl reto principal fue mantener una estética urbana y cuidada sin sacrificar rendimiento: imágenes optimizadas, componentes reutilizables y una navegación mobile-first, además de centralizar reservas, tienda y fidelidad en una sola experiencia coherente.',
         technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Cloudinary', 'Cloudflare'],
         images: [
           'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794109089/1_smmhan.png',
@@ -248,13 +266,44 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
       {
         id: 'comunidev',
         type: 'app-mobile',
+        types: ['app-mobile', 'web'],
         title: 'ComuniDev',
         client: 'Proyecto Personal',
         date: 'Por confirmar',
         description:
-          'Red social profesional y bolsa de empleo para desarrolladores, reclutadores y empresas. Incluye frontend Angular, backend Spring Boot con GraphQL/REST y app móvil.',
-        technologies: ['Angular', 'TypeScript', 'Spring Boot', 'Java', 'GraphQL', 'App móvil'],
-        images: [],
+          'App híbrida (web + móvil): red social profesional y bolsa de empleo para desarrolladores, reclutadores y empresas. Frontend Angular, backend Spring Boot con GraphQL/REST y app móvil.',
+        detailDescription:
+          'ComuniDev es una aplicación híbrida —web y móvil— concebida como red social profesional y bolsa de empleo para el ecosistema tech. Reúne en un mismo lugar el perfil del desarrollador, la publicación de contenido técnico y la búsqueda de oportunidades laborales, conectando talento con reclutadores y empresas sin fricción.\n\nLa plataforma web está construida con Angular y TypeScript, con componentes reutilizables, rutas protegidas y gestión de estado para sesiones, perfiles y publicaciones. El backend, desarrollado en Spring Boot con Java, expone una API híbrida GraphQL/REST que centraliza usuarios, ofertas, postulaciones, notificaciones y moderación de contenido, con autenticación por tokens y roles para candidatos, reclutadores y administradores. La mensajería, las notificaciones y el feed se actualizan en tiempo real mediante WebSockets, sin recargar la página.\n\nLa app móvil replica la experiencia principal: consultar el feed, recibir alertas de nuevas ofertas y postular desde el teléfono. La interfaz apuesta por una lectura clara del código, navegación rápida y un tema oscuro coherente con el mundo del desarrollo. Incluye landing pública, registro e inicio de sesión, panel de empleos, perfiles con stack tecnológico y un sistema de publicaciones con interacción social.\n\nEl proyecto incorpora además un módulo alineado con el ODS 12 (Producción y consumo responsables): un espacio para donar e intercambiar equipos y componentes electrónicos entre la comunidad, alargando su vida útil y reduciendo los residuos electrónicos.\n\nEntre los retos técnicos destacan la sincronización entre web y móvil sobre un mismo backend, el modelado de relaciones sociales y de reclutamiento en GraphQL, y la definición de una identidad visual consistente en ambos formatos.',
+        technologies: ['Angular', 'TypeScript', 'Spring Boot', 'Java', 'GraphQL', 'WebSockets', 'App móvil'],
+        images: [
+          // Landing page
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694918/1_daaaxs.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694918/2_lexsnv.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694918/3_zdkzj5.png',
+          // Vista móvil
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694923/M1_prvu93.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694932/M2_sjpesy.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694928/M3_umvv76.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694932/M4_oz2tb8.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694933/M5_slwmo2.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694936/M6_vqwykc.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694936/M7_rbr9ra.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694936/M8_xawfel.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694938/M9_j51he9.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694925/M10_llqmzv.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694927/M11_v0n5aw.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694929/M12_fwqmlg.jpg',
+          // Web
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694918/4_r8yxrg.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694918/5_slrxjl.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694919/6_aexfoq.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694922/7_wj5lap.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694918/8_o2dlb2.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694922/9_txj6kx.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796694918/10_u02gml.png',
+        ],
+        currentImageIndex: 0,
+        liveUrl: 'https://comunidev.pages.dev/',
       },
       {
         id: 'guardaya',
@@ -263,9 +312,14 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         client: 'Por confirmar',
         date: 'Por confirmar',
         description:
-          'Plataforma web para la gestión operativa de Guardaya, con módulos administrativos y seguimiento de información.',
+          'Plataforma web para la gestión operativa de Guardaya, con módulos administrativos y seguimiento de información. Actualmente en beta, con mejoras en implementación.',
+        detailDescription:
+          'Guardaya es una plataforma web para la gestión operativa de la empresa: centraliza módulos administrativos, el registro y seguimiento de información, y tareas del día a día que antes se repartían entre hojas de cálculo y procesos manuales.\n\nEl proyecto se encuentra actualmente en beta. La base funcional está operativa y se continúan implementando mejoras en la experiencia de usuario, validaciones, reportes y flujos internos, incorporando el feedback de los primeros usuarios.\n\nEl frontend está construido con Angular y TypeScript sobre una API REST, con una estructura modular pensada para crecer por funcionalidades y mantener el código ordenado a medida que se suman nuevos módulos.\n\nEl siguiente paso es consolidar la fase beta, pulir los flujos críticos y ampliar la cobertura de pruebas antes de la puesta en producción completa.',
         technologies: ['Angular', 'TypeScript', 'API Rest'],
-        images: [],
+        images: [
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796698337/1_gvxw7r.jpg',
+        ],
+        currentImageIndex: 0,
       },
     ],
   },
