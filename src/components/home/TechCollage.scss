@@ -39,7 +39,7 @@
 .circle {
   position: absolute;
   border-radius: $radius-full;
-  border: 2px dashed rgba(17, 17, 17, 0.18);
+  border: 2px dashed rgba(230, 232, 237, 0.16);
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -73,7 +73,7 @@
   &::after {
     content: '';
     position: absolute;
-    background: rgba(17, 17, 17, 0.12);
+    background: rgba(230, 232, 237, 0.14);
   }
   &::before { width: 2px;  top: 0;  bottom: 0; left: 50%; }
   &::after  { height: 2px; left: 0; right: 0;  top: 50%;  }
@@ -94,7 +94,7 @@
   width: 10px;
   height: 10px;
   background: $text-primary;
-  border-radius: 0;
+  border-radius: $radius-md;
   animation: dot-pulse 2s ease-in-out infinite;
 }
 
@@ -108,7 +108,7 @@
   width: var(--card-size);
   height: var(--card-size);
   transform: translate(-50%, -50%);
-  border-radius: 0;
+  border-radius: $radius-md;
   @include flex-col($gap: 5px);
   align-items: center;
   justify-content: center;
@@ -142,7 +142,7 @@
   }
 
   &.mobile {
-    border-radius: 0;
+    border-radius: $radius-md;
     gap: 0;
   }
 
@@ -157,12 +157,13 @@
   }
 
   &:hover {
-    background: $accent-yellow;
+    background: $accent-blue;
     box-shadow: $shadow-hard-lg;
     transform: translate(-50%, -50%) scale(1.15) !important;
     z-index: $z-lightbox !important;
 
     i { transform: scale(1.1); }
+    .card-name { color: $text-on-accent; }
   }
 }
 

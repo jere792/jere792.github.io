@@ -108,7 +108,7 @@
   border-radius: $radius-full;
   flex-shrink: 0;
   &.dot-pink { background: $accent-pink; box-shadow: 0 0 6px rgba($accent-pink, 0.5); }
-  &.dot-yellow { background: $accent-yellow; box-shadow: 0 0 6px rgba($accent-yellow, 0.5); }
+  &.dot-yellow { background: $accent-blue; box-shadow: 0 0 6px rgba($accent-blue, 0.5); }
   &.dot-green { background: $accent-green; box-shadow: 0 0 6px rgba($accent-green, 0.5); }
 }
 
@@ -142,7 +142,7 @@
 }
 
 .ws-group { @include flex-col($gap: $space-3); margin-bottom: $space-6; &:last-child { margin-bottom: 0; } }
-.ws-cat { display: inline-block; font-size: $fs-caption; color: $text-primary; background: $accent-yellow; border: 2px solid $border-default; padding: 0 6px; text-transform: uppercase; letter-spacing: $ls-wider; }
+.ws-cat { display: inline-block; width: fit-content; font-size: $fs-caption; color: $text-on-accent; background: $accent-blue; border: 2px solid $border-default; padding: 0 6px; text-transform: uppercase; letter-spacing: $ls-wider; }
 .ws-items { @include flex-col($gap: 0); }
 
 .ws-item {
@@ -559,29 +559,30 @@
 /* ─── NEOBRUTALISM OVERRIDES ─────────────────────────────── */
 
 .music-btn {
-  border-radius: 0;
+  border-radius: $radius-md;
   background: $bg-surface;
   border: $border-thick;
   box-shadow: $shadow-hard;
   color: $text-primary;
   animation: none;
   &:hover {
-    background: $accent-yellow;
+    background: $accent-blue;
     border-color: $border-default;
+    color: $text-on-accent;
     transform: translate(-2px, -2px);
     box-shadow: $shadow-hard-lg;
   }
 }
 
 .music-badge { background: transparent; }
-.badge-dot { border: 2px solid $border-default; border-radius: 0; }
+.badge-dot { border: 2px solid $border-default; border-radius: $radius-md; }
 
 .now-card { border-top: 2px solid $border-default; }
 
 .label-dot {
   width: 12px;
   height: 12px;
-  border-radius: 0;
+  border-radius: $radius-md;
   border: 2px solid $border-default;
   box-shadow: none !important;
 }
@@ -598,13 +599,13 @@
 .lr-bar {
   height: 12px;
   border: 2px solid $border-default;
-  border-radius: 0;
+  border-radius: $radius-md;
   background: $bg-surface;
 }
 
 .lr-fill {
   background: $accent-green;
-  border-radius: 0;
+  border-radius: $radius-md;
 }
 
 .lr-name { color: $text-primary; font-weight: $fw-bold; }
@@ -613,20 +614,21 @@
   border: 2px solid $border-default;
   border-left: 8px solid $accent-pink;
   background: $bg-surface;
-  border-radius: 0;
+  border-radius: $radius-md;
 }
 
-.ws-item:hover { background: $accent-yellow; }
+.ws-item:hover { background: $bg-elevated; }
 
 .modal-overlay { backdrop-filter: none; }
 
 .modal-player {
   border: $border-thick;
-  border-radius: 0;
+  border-radius: $radius-md;
   box-shadow: $shadow-hard-lg;
 }
 
-.modal-tab-bar { border-bottom: $border-thick; background: $accent-yellow; }
+.modal-tab-bar { border-bottom: $border-thick; background: $bg-elevated; }
+.modal-tab-title { color: $text-secondary; }
 
 .dot {
   border: 2px solid $border-default;
@@ -635,14 +637,14 @@
 
 .modal-close-btn {
   border: 2px solid $border-default;
-  border-radius: 0;
-  &:hover { background: $accent-yellow; border-color: $border-default; color: $text-primary; }
+  border-radius: $radius-md;
+  &:hover { background: $accent-blue; border-color: $border-default; color: $text-on-accent; }
 }
 
 .np-info {
   background: $bg-surface;
   border: 2px solid $border-default;
-  border-radius: 0;
+  border-radius: $radius-md;
 }
 
 .np-song { color: $text-primary; font-weight: $fw-bold; }
@@ -651,52 +653,56 @@
 .ctrl-btn {
   background: $bg-surface;
   border: 2px solid $border-default;
-  border-radius: 0;
+  border-radius: $radius-md;
   box-shadow: $shadow-hard-sm;
   color: $text-primary;
-  &:hover { background: $accent-yellow; border-color: $border-default; color: $text-primary; }
+  &:hover { background: $accent-blue; border-color: $border-default; color: $text-on-accent; }
   &.play-btn {
     background: $accent-green;
     border-color: $border-default;
-    color: #FFFFFF;
+    color: $text-on-accent;
     &:hover { background: $accent-green; }
   }
 }
 
-.progress-bar-track { height: 12px; border: 2px solid $border-default; background: $bg-surface; border-radius: 0; }
-.progress-bar-fill  { background: $accent-green; border-radius: 0; }
-.progress-bar-thumb { background: $text-primary; border: 2px solid $border-default; border-radius: 0; width: 14px; height: 18px; margin-top: -10px; }
+.progress-bar-track { height: 12px; border: 2px solid $border-default; background: $bg-surface; border-radius: $radius-md; }
+.progress-bar-fill  { background: $accent-green; border-radius: $radius-md; }
+.progress-bar-thumb { background: $text-primary; border: 2px solid $border-default; border-radius: $radius-md; width: 14px; height: 18px; margin-top: -10px; }
 
 .lyrics-scroll {
   background: $bg-surface;
   border: 2px solid $border-default;
   border-left: 8px solid $accent-green;
-  border-radius: 0;
+  border-radius: $radius-md;
 }
 
 .lyric-line.active { color: $text-primary; border-left: 3px solid $accent-green; font-weight: $fw-bold; }
 
 .track-row {
-  border-radius: 0;
+  border-radius: $radius-md;
   &:not(:last-child) { border-bottom: 2px solid $border-default; }
   &:hover { background: $bg-elevated; }
-  &.active { background: $accent-yellow; .track-song { color: $text-primary; } }
+  &.active {
+    background: $accent-blue;
+    .track-song { color: $text-on-accent; }
+    .track-artist { color: $text-on-accent; opacity: 0.75; }
+  }
 }
 
 .track-genre {
   background: $bg-surface;
   border: 2px solid $border-default;
-  border-radius: 0;
+  border-radius: $radius-md;
   color: $text-primary;
   font-weight: $fw-bold;
 }
 
 .modal-status {
-  background: $accent-yellow;
+  background: $bg-elevated;
   border-top: $border-thick;
   color: $text-primary;
   font-weight: $fw-bold;
   text-transform: uppercase;
 }
 
-.volume-slider { height: 10px; border: 2px solid $border-default; background: $bg-surface; border-radius: 0; }
+.volume-slider { height: 10px; border: 2px solid $border-default; background: $bg-surface; border-radius: $radius-md; }

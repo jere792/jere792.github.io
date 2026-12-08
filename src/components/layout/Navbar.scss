@@ -43,8 +43,8 @@
     top: 50%;
     transform: translateY(-50%);
     height: 55%;
-    width: 3px;
-    background: $border-default;
+    width: 2px;
+    background: $border-subtle;
   }
 }
 
@@ -72,13 +72,14 @@
   }
 
   &:hover {
-    background: $accent-yellow;
-    color: $text-primary;
+    background: $accent-blue;
+    color: $text-on-accent;
   }
 
   &.active {
-    background: $text-primary;
-    color: $bg-surface;
+    background: $bg-elevated;
+    color: $accent-blue;
+    border-bottom: 2px solid $accent-blue;
   }
 }
 

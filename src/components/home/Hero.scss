@@ -21,9 +21,9 @@
   display: inline-flex;
   align-items: center;
   gap: $space-2;
-  background: #B8F25B;
+  background: $accent-green;
   border: $border-thick;
-  border-radius: 0;
+  border-radius: $radius-xl;
   box-shadow: $shadow-hard-sm;
   padding: $space-1 $space-3;
   font-size: $fs-caption;
@@ -31,7 +31,7 @@
   font-weight: $fw-bold;
   text-transform: uppercase;
   letter-spacing: $ls-wide;
-  color: $text-primary;
+  color: $text-on-accent;
   margin-bottom: $space-6;
   width: fit-content;
 }
@@ -71,11 +71,12 @@
   display: inline-block;
   width: fit-content;
   font-size: $fs-h5;
-  background: $accent-yellow;
+  background: $accent-blue;
   border: $border-thick;
+  border-radius: $radius-md;
   box-shadow: $shadow-hard;
   padding: $space-1 $space-4;
-  color: $text-primary;
+  color: $text-on-accent;
   margin-bottom: $space-6;
   font-weight: $fw-black;
   font-family: $font-mono;
@@ -108,7 +109,7 @@
     letter-spacing: $ls-normal;
     padding: $space-3 $space-6;
     border: $border-thick;
-    border-radius: 0;
+    border-radius: $radius-md;
     box-shadow: $shadow-hard;
     font-size: $fs-body-sm;
     display: inline-flex;
@@ -124,18 +125,17 @@
   }
 
   .btn-raised {
-    background: $accent-yellow;
-    color: $text-primary;
+    background: $accent-blue;
+    color: $text-on-accent;
 
     &:hover {
-      background: $accent-yellow;
+      background: $accent-blue;
     }
   }
 
   .btn-outlined {
     background: $bg-surface;
     color: $text-primary;
-
     &:hover {
       background: $bg-surface;
     }
@@ -158,7 +158,7 @@
   width: 48px;
   height: 48px;
   border: $border-thick;
-  border-radius: 0;
+  border-radius: $radius-md;
   background: $bg-surface;
   box-shadow: $shadow-hard-sm;
   @include flex-center;
@@ -167,9 +167,11 @@
   text-decoration: none;
   transition: $transition-base;
 
+  i { color: inherit; }
+
   &:hover {
-    background: $accent-yellow;
-    color: $text-primary;
+    background: $accent-blue;
+    color: $text-on-accent;
     transform: translate(-2px, -2px);
     box-shadow: $shadow-hard;
   }
@@ -190,7 +192,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: $accent-yellow;
+    background: $accent-blue;
     border: $border-thick;
     border-radius: $radius-full;
     transform: translate(16px, 16px);

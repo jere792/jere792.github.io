@@ -239,14 +239,14 @@
 .social-link {
   background: $bg-surface;
   border: 2px solid $border-default;
-  border-radius: 0;
+  border-radius: $radius-md;
   box-shadow: $shadow-hard-sm;
   &:hover {
-    background: $accent-yellow;
+    background: $accent-blue;
     border-color: $border-default;
     transform: translate(-2px, -2px);
     box-shadow: $shadow-hard;
-    .social-name { color: $text-primary; }
+    .social-name { color: $text-on-accent; }
   }
 }
 
@@ -255,7 +255,7 @@
 .contact-note {
   background: $bg-elevated;
   border: 2px solid $border-default;
-  border-radius: 0;
+  border-radius: $radius-md;
   box-shadow: $shadow-hard-sm;
 }
 

@@ -19,8 +19,8 @@
   font-family: $font-mono;
   font-size: $fs-caption;
   font-weight: $fw-bold;
-  color: $text-primary;
-  background: $accent-yellow;
+  color: $text-on-accent;
+  background: $accent-blue;
   border: $border-thin;
   padding: 2px $space-3;
   text-transform: uppercase;
@@ -76,9 +76,9 @@
 }
 
 .highlight {
-  color: $text-primary;
+  color: $text-on-accent;
   font-weight: $fw-bold;
-  background: $accent-yellow;
+  background: $accent-blue;
   padding: 0 3px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
@@ -99,12 +99,12 @@
 .cat-dot {
   width: 12px;
   height: 12px;
-  border-radius: 0;
+  border-radius: $radius-md;
   border: 2px solid $border-default;
   flex-shrink: 0;
   &.frontend { background: $accent-blue;   }
   &.backend  { background: $accent-green;  }
-  &.database { background: $accent-yellow; }
+  &.database { background: $text-tertiary; }
   &.tools    { background: $accent-pink;   }
 }
 
@@ -130,7 +130,7 @@
   border: 2px solid $border-default;
   color: $text-primary;
   padding: 1px $space-2;
-  border-radius: 0;
+  border-radius: $radius-md;
   font-family: $font-mono;
   font-size: $fs-caption;
   font-weight: $fw-bold;
@@ -141,7 +141,8 @@
   }
 
   &:hover {
-    background: $accent-yellow;
+    background: $accent-blue;
+    color: $text-on-accent;
     transform: translate(-1px, -1px);
     box-shadow: $shadow-hard-sm;
   }

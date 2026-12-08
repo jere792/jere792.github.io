@@ -110,8 +110,8 @@
 }
 
 .divider-university {
-  .divider-label { border-color: rgba($accent-yellow, 0.4); i { color: $accent-yellow; } }
-  .divider-line { background: linear-gradient(90deg, transparent, $accent-yellow, transparent); opacity: 0.3; }
+  .divider-label { border-color: rgba($accent-blue, 0.4); i { color: $accent-blue; } }
+  .divider-line { background: linear-gradient(90deg, transparent, $accent-blue, transparent); opacity: 0.3; }
 }
 
 .projects-section {
@@ -130,7 +130,7 @@
   }
   &.card-business { border-left: 3px solid rgba($accent-blue, 0.6); }
   &.card-personal { border-left: 3px solid rgba($accent-green, 0.6); }
-  &.card-university { border-left: 3px solid rgba($accent-yellow, 0.6); }
+  &.card-university { border-left: 3px solid rgba($accent-blue, 0.6); }
   @include md-down { padding: $space-4 $space-3; border-radius: $radius-md; }
   &.highlighted { animation: highlight-pulse 2.5s ease; }
 }
@@ -157,7 +157,7 @@
   flex-shrink: 0;
   &.status-business { background: $accent-blue; box-shadow: 0 0 8px rgba($accent-blue, 0.6); animation: pulse-dot 2s infinite; }
   &.status-personal { background: $accent-green; box-shadow: 0 0 8px rgba($accent-green, 0.6); animation: pulse-dot 2s infinite; }
-  &.status-university { background: $accent-yellow; box-shadow: 0 0 8px rgba($accent-yellow, 0.6); }
+  &.status-university { background: $accent-blue; box-shadow: 0 0 8px rgba($accent-blue, 0.6); }
 }
 
 @keyframes pulse-dot {
@@ -186,7 +186,7 @@
   border: 1px solid;
   &.badge-business { color: $accent-blue; border-color: rgba($accent-blue, 0.3); background: rgba($accent-blue, 0.06); }
   &.badge-personal { color: $accent-green; border-color: rgba($accent-green, 0.3); background: rgba($accent-green, 0.06); }
-  &.badge-university { color: $accent-yellow; border-color: rgba($accent-yellow, 0.3); background: rgba($accent-yellow, 0.06); }
+  &.badge-university { color: $accent-blue; border-color: rgba($accent-blue, 0.3); background: rgba($accent-blue, 0.06); }
   i { font-size: 0.7rem; }
   @include md-down { display: none; }
 }
@@ -212,7 +212,7 @@
   @include flex-col($gap: $space-3);
   &.info-box-business { border-left-color: $accent-blue; }
   &.info-box-personal { border-left-color: $accent-green; }
-  &.info-box-university { border-left-color: $accent-yellow; }
+  &.info-box-university { border-left-color: $accent-blue; }
   @include md-down { padding: $space-3; gap: $space-2; }
 }
 
@@ -865,8 +865,8 @@
 }
 
 .type-ecommerce {
-  color: $accent-yellow;
-  border-color: rgba($accent-yellow, 0.4);
+  color: $accent-blue;
+  border-color: rgba($accent-blue, 0.4);
 }
 
 .type-app-mobile {
@@ -981,39 +981,39 @@
 
 .divider-label {
   border: 2px solid $border-default;
-  border-radius: 0;
+  border-radius: $radius-md;
   box-shadow: $shadow-hard-sm;
   font-weight: $fw-bold;
   text-transform: uppercase;
 }
 
-.divider-business .divider-label   { background: $accent-blue;   border-color: $border-default; i { color: #FFFFFF; } }
-.divider-personal .divider-label   { background: $accent-green;  border-color: $border-default; i { color: #FFFFFF; } }
-.divider-university .divider-label { background: $accent-yellow; border-color: $border-default; i { color: $text-primary; } }
+.divider-business .divider-label   { background: $accent-blue;   border-color: $border-default; i { color: $text-on-accent; } }
+.divider-personal .divider-label   { background: $accent-green;  border-color: $border-default; i { color: $text-on-accent; } }
+.divider-university .divider-label { background: $accent-neutral; border-color: $border-default; i { color: $text-primary; } }
 
 .divider-business .divider-title,
-.divider-personal .divider-title { color: #FFFFFF; }
+.divider-personal .divider-title { color: $text-on-accent; }
 .divider-university .divider-title { color: $text-primary; }
 .divider-count { border-left: 2px solid currentColor; color: inherit; opacity: 0.8; }
 
 .project-card.card-business   { border-left: 10px solid $accent-blue; }
 .project-card.card-personal   { border-left: 10px solid $accent-green; }
-.project-card.card-university { border-left: 10px solid $accent-yellow; }
+.project-card.card-university { border-left: 10px solid $text-tertiary; }
 
 .project-card.highlighted { animation: highlight-pulse 2.5s ease; }
 
 @keyframes highlight-pulse {
   0%, 100% { box-shadow: $shadow-card; }
-  50%      { box-shadow: 0 0 0 5px $accent-yellow, $shadow-card; }
+  50%      { box-shadow: 0 0 0 5px $accent-blue, $shadow-card; }
 }
 
 .project-status {
-  border-radius: 0;
+  border-radius: $radius-md;
   border: 2px solid $border-default;
   box-shadow: none !important;
   &.status-business   { background: $accent-blue; }
   &.status-personal   { background: $accent-green; }
-  &.status-university { background: $accent-yellow; }
+  &.status-university { background: $text-tertiary; }
 }
 
 .project-title {
@@ -1026,22 +1026,22 @@
 
 .category-badge {
   border: 2px solid $border-default;
-  border-radius: 0;
+  border-radius: $radius-md;
   font-weight: $fw-bold;
   text-transform: uppercase;
-  &.badge-business   { background: $accent-blue;   color: #FFFFFF; border-color: $border-default; }
-  &.badge-personal   { background: $accent-green;  color: #FFFFFF; border-color: $border-default; }
-  &.badge-university { background: $accent-yellow; color: $text-primary; border-color: $border-default; }
+  &.badge-business   { background: $accent-blue;   color: $text-on-accent; border-color: $border-default; }
+  &.badge-personal   { background: $accent-green;  color: $text-on-accent; border-color: $border-default; }
+  &.badge-university { background: $accent-neutral; color: $text-primary; border-color: $border-default; }
 }
 
 .info-box {
   background: $bg-surface;
   border: 2px solid $border-default;
   border-left: 10px solid $accent-blue;
-  border-radius: 0;
+  border-radius: $radius-md;
   &.info-box-business   { border-left-color: $accent-blue; }
   &.info-box-personal   { border-left-color: $accent-green; }
-  &.info-box-university { border-left-color: $accent-yellow; }
+  &.info-box-university { border-left-color: $text-tertiary; }
 }
 
 .ruc-value {
@@ -1051,26 +1051,26 @@
 
 .project-link {
   border: 2px solid $border-default;
-  border-radius: 0;
+  border-radius: $radius-md;
   box-shadow: $shadow-hard-sm;
   font-weight: $fw-bold;
   text-transform: uppercase;
   letter-spacing: $ls-normal;
   &.link-live {
     background: $accent-blue;
-    color: #FFFFFF;
+    color: $text-on-accent;
     &:hover { background: $accent-blue; border-color: $border-default; transform: translate(2px, 2px); box-shadow: none; }
   }
   &.link-video {
     background: $accent-red;
-    color: #FFFFFF;
+    color: $text-on-accent;
     &:hover { background: $accent-red; border-color: $border-default; transform: translate(2px, 2px); box-shadow: none; }
   }
 }
 
 .image-wrapper {
   border: $border-thick;
-  border-radius: 0;
+  border-radius: $radius-md;
   background: $bg-elevated;
 }
 
@@ -1083,30 +1083,30 @@
 .fullscreen-btn {
   background: $bg-surface;
   border: 2px solid $border-default;
-  border-radius: 0;
+  border-radius: $radius-md;
   box-shadow: $shadow-hard-sm;
   color: $text-primary;
-  &:hover { background: $accent-yellow; border-color: $border-default; color: $text-primary; }
+  &:hover { background: $accent-blue; border-color: $border-default; color: $text-on-accent; }
 }
 
 .indicator {
-  border-radius: 0;
+  border-radius: $radius-md;
   border: 1px solid $border-default;
   background: $bg-surface;
-  &.active { background: $accent-blue; width: 18px; border-radius: 0; }
+  &.active { background: $accent-blue; width: 18px; border-radius: $radius-md; }
 }
 
-.lightbox-image-container img { border-radius: 0; box-shadow: $shadow-hard-lg; }
+.lightbox-image-container img { border-radius: $radius-md; box-shadow: $shadow-hard-lg; }
 
 .close-corner-btn,
 .nav-corner-btn {
   background: $bg-surface;
   border: $border-thick;
-  border-radius: 0;
+  border-radius: $radius-md;
   box-shadow: $shadow-hard;
   backdrop-filter: none;
   color: $text-primary;
-  &:hover { background: $accent-yellow; border-color: $border-default; color: $text-primary; }
+  &:hover { background: $accent-blue; border-color: $border-default; color: $text-on-accent; }
 }
 
 .lightbox-controls {
@@ -1123,15 +1123,15 @@
 
 .thumbnail-item {
   border: 2px solid $border-default;
-  border-radius: 0;
-  &.active { border-color: $border-default; box-shadow: 0 0 0 3px $accent-yellow; }
+  border-radius: $radius-md;
+  &.active { border-color: $border-default; box-shadow: 0 0 0 3px $accent-blue; }
   &:hover:not(.active) { border-color: $accent-blue; transform: translate(-1px, -1px); box-shadow: $shadow-hard-sm; }
 }
 
 .counter {
   background: $bg-surface;
   border: 2px solid $border-default;
-  border-radius: 0;
+  border-radius: $radius-md;
   font-weight: $fw-bold;
 }
 
@@ -1139,21 +1139,21 @@
 
 .modal-card {
   border: $border-thick;
-  border-radius: 0;
+  border-radius: $radius-md;
   box-shadow: $shadow-hard-lg;
 }
 
 .modal-close {
   background: $bg-surface;
   border: 2px solid $border-default;
-  border-radius: 0;
-  &:hover { background: $accent-yellow; border-color: $border-default; color: $text-primary; }
+  border-radius: $radius-md;
+  &:hover { background: $accent-blue; border-color: $border-default; color: $text-on-accent; }
 }
 
 .modal-icon {
   background: $bg-surface;
   border: $border-thick;
-  border-radius: 0;
+  border-radius: $radius-md;
   i { color: $accent-red; }
 }
 
@@ -1166,9 +1166,9 @@
 .modal-btn {
   background: $accent-red;
   border: $border-thick;
-  border-radius: 0;
+  border-radius: $radius-md;
   box-shadow: $shadow-hard-sm;
-  color: #FFFFFF;
+  color: $text-on-accent;
   font-weight: $fw-bold;
   text-transform: uppercase;
   &:hover { background: $accent-red; border-color: $border-default; box-shadow: none; transform: translate(2px, 2px); }
@@ -1176,11 +1176,11 @@
 
 .filter-btn {
   border: 2px solid $border-default;
-  border-radius: 0;
+  border-radius: $radius-md;
   font-weight: $fw-bold;
   text-transform: uppercase;
-  &:hover { background: $accent-yellow; color: $text-primary; border-color: $border-default; }
-  &.active { background: $text-primary; color: $bg-surface; border-color: $border-default; box-shadow: $shadow-hard-sm; }
+  &:hover { background: $accent-blue; color: $text-on-accent; border-color: $border-default; }
+  &.active { background: $accent-blue; color: $text-on-accent; border-color: $border-default; box-shadow: $shadow-hard-sm; }
 }
 
 .project-tile {
@@ -1189,7 +1189,7 @@
 
 .project-tile.highlighted {
   border-color: $border-default;
-  box-shadow: 0 0 0 4px $accent-yellow, $shadow-card;
+  box-shadow: 0 0 0 4px $accent-blue, $shadow-card;
 }
 
 .tile-media { border-bottom: $border-thick; }
@@ -1203,7 +1203,7 @@
 .tile-category,
 .tile-photo-count {
   border: 2px solid $border-default;
-  border-radius: 0;
+  border-radius: $radius-md;
   background: $bg-surface;
   backdrop-filter: none;
   font-weight: $fw-bold;
@@ -1211,12 +1211,12 @@
 }
 
 .tile-type {
-  color: #FFFFFF;
+  color: $text-on-accent;
   &.type-erp       { background: $accent-blue; }
   &.type-landing   { background: $accent-green; }
-  &.type-ecommerce { background: $accent-yellow; color: $text-primary; }
-  &.type-app-mobile{ background: $accent-pink; }
-  &.type-web       { background: $text-tertiary; }
+  &.type-ecommerce { background: $accent-neutral; color: $text-primary; }
+  &.type-app-mobile{ background: $accent-pink; color: #FFFFFF; }
+  &.type-web       { background: $bg-elevated; }
 }
 
 .tile-category { color: $text-primary; }
@@ -1232,7 +1232,7 @@
 .link-gallery {
   background: $accent-green;
   border-color: $border-default;
-  color: #FFFFFF;
+  color: $text-on-accent;
   &:hover { background: $accent-green; border-color: $border-default; transform: translate(2px, 2px); box-shadow: none; }
 }
 

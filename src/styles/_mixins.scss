@@ -87,7 +87,8 @@
   font-weight: $fw-bold;
   transition: $transition-base;
   &:hover {
-    background: $accent-yellow;
+    background: $accent-blue;
+    color: $text-on-accent;
     transform: translate(-1px, -1px);
     box-shadow: $shadow-hard-sm;
   }
@@ -164,7 +165,7 @@
   }
 }
 @mixin terminal-header {
-  background: $accent-yellow;
+  background: $bg-elevated;
   padding: $space-3 $space-4;
   @include flex-between;
   border-bottom: $border-thick;
@@ -173,11 +174,11 @@
 }
 @mixin custom-scrollbar($size: 6px) {
   scrollbar-width: thin;
-  scrollbar-color: $border-default transparent;
+  scrollbar-color: $border-subtle transparent;
   &::-webkit-scrollbar { width: $size; height: $size; }
   &::-webkit-scrollbar-track { background: $bg-base; }
   &::-webkit-scrollbar-thumb {
-    background: $border-default;
+    background: $border-subtle;
     border-radius: 0;
     &:hover { background: $accent-blue; }
   }

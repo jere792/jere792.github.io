@@ -79,9 +79,10 @@
 
 .contrib-img {
   width: 100%;
-  border-radius: 0;
+  border-radius: $radius-md;
   border: $border-thin;
-  opacity: 1;
+  filter: invert(1) hue-rotate(180deg);
+  opacity: 0.92;
   @include md-down { width: 100%; height: auto; }
 }
 
@@ -91,5 +92,5 @@
   padding: 0;
   .github-content { max-width: 100%; width: 100%; margin: 0; align-items: stretch; }
   .contrib-card { width: 100%; box-sizing: border-box; overflow: hidden; padding: $space-6 $space-4; @include md-down { padding: $space-6 $space-3; } }
-  .contrib-img { width: 100%; max-width: 100%; display: block; opacity: 1; border-radius: 0; border: $border-thin; }
+  .contrib-img { width: 100%; max-width: 100%; display: block; opacity: 0.92; border-radius: $radius-md; border: $border-thin; filter: invert(1) hue-rotate(180deg); }
 }

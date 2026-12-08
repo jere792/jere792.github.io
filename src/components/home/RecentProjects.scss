@@ -25,8 +25,8 @@
   font-family: $font-mono;
   font-size: $fs-caption;
   font-weight: $fw-bold;
-  color: $text-primary;
-  background: $accent-yellow;
+  color: $text-on-accent;
+  background: $accent-blue;
   border: $border-thin;
   padding: 2px $space-2;
   width: fit-content;
@@ -58,13 +58,14 @@
   text-transform: uppercase;
   font-size: $fs-ui-sm;
   padding: $space-2 $space-5;
-  border-radius: 0;
+  border-radius: $radius-md;
   cursor: pointer;
   transition: $transition-base;
   white-space: nowrap;
 
   &:hover {
-    background: $accent-yellow;
+    background: $accent-blue;
+    color: $text-on-accent;
     transform: translate(2px, 2px);
     box-shadow: $shadow-hard-sm;
   }
@@ -141,7 +142,7 @@
   gap: $space-2;
   background: $bg-surface;
   border: 2px solid $border-default;
-  border-radius: 0;
+  border-radius: $radius-md;
   box-shadow: $shadow-hard-sm;
   padding: 2px $space-2;
   font-family: $font-mono;
@@ -189,8 +190,8 @@
   font-family: $font-mono;
   font-size: $fs-micro;
   font-weight: $fw-bold;
-  color: $text-primary;
-  background: $accent-yellow;
+  color: $text-on-accent;
+  background: $accent-blue;
   border: 1px solid $border-default;
   padding: 1px $space-2;
 }
@@ -237,7 +238,7 @@
   color: $text-secondary;
   padding: 1px $space-2;
   border: 2px dashed $border-default;
-  border-radius: 0;
+  border-radius: $radius-md;
   @include flex-center;
 }
 
@@ -249,23 +250,23 @@
 .btn-all {
   @include flex-center;
   gap: $space-3;
-  background: $text-primary;
+  background: $bg-elevated;
   border: $border-thick;
   box-shadow: $shadow-hard;
-  color: $bg-surface;
+  color: $text-primary;
   font-family: $font-mono;
   font-weight: $fw-bold;
   text-transform: uppercase;
   letter-spacing: $ls-normal;
   font-size: $fs-body-sm;
   padding: $space-4 $space-10;
-  border-radius: 0;
+  border-radius: $radius-md;
   cursor: pointer;
   transition: $transition-base;
 
   &:hover {
     background: $accent-blue;
-    color: #FFFFFF;
+    color: $text-on-accent;
     transform: translate(2px, 2px);
     box-shadow: $shadow-hard-sm;
     i:last-child { transform: translateX(4px); }
