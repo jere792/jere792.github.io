@@ -101,7 +101,7 @@ const personalNote =
   'Hay días donde todo pesa un poco más de lo normal, ' +
   'pero abrir el editor, ver el proyecto avanzar y aprender algo nuevo ' +
   'es lo que me recuerda para qué estoy haciendo todo esto. ' +
-  'Estoy en 8vo ciclo, a un paso de terminar la carrera, ' +
+  'Estoy en 10mo ciclo, a un paso de terminar la carrera, ' +
   'con proyectos reales corriendo en paralelo. ' +
   'No es fácil equilibrar todo, pero cada semana encuentro la forma. ' +
   'Construyendo, aprendiendo, avanzando - aunque sea de a poco.';
@@ -131,7 +131,7 @@ export function NowPage() {
 
   const lastUpdated = 'Marzo 2026';
   const mood =
-    'En modo construcción: proyectos reales, 8vo ciclo y aprendiendo algo nuevo cada semana.';
+    'En modo construcción: proyectos reales, 10mo ciclo y aprendiendo algo nuevo cada semana.';
 
   const [showModal, setShowModal] = useState(false);
   const [currentTrack, setCurrentTrack] = useState<Track | null>(null);
