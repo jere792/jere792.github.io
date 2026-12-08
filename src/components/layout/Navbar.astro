@@ -2,11 +2,11 @@
 import './Navbar.scss';
 
 const menuItems = [
-  { label: 'Inicio', route: '/', icon: 'devicon-html5-plain colored' },
-  { label: 'Sobre mí', route: '/about/', icon: 'devicon-typescript-plain colored' },
-  { label: 'Contacto', route: '/contact/', icon: 'devicon-nodejs-plain colored' },
-  { label: 'Proyectos', route: '/projects/', icon: 'devicon-css3-plain colored' },
-  { label: 'Ahora', route: '/now/', icon: 'pi pi-user' },
+  { label: 'home.html', route: '/', icon: 'devicon-html5-plain colored' },
+  { label: 'about.ts', route: '/about/', icon: 'devicon-typescript-plain colored' },
+  { label: 'contact.json', route: '/contact/', icon: 'devicon-nodejs-plain colored' },
+  { label: 'projects.css', route: '/projects/', icon: 'devicon-css3-plain colored' },
+  { label: 'now.md', route: '/now/', icon: 'pi pi-user' },
 ];
 
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
