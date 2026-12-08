@@ -61,6 +61,8 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         date: 'Diciembre 2025 - Actual',
         description:
           'ERP empresarial completo para empresa importadora con operaciones en Lima. Cubre el ciclo completo de negocio: cotizaciones, ventas, cuentas por cobrar, logística y caja en tiempo real. Arquitectura de microservicios hexagonal con NestJS, comunicación en tiempo real vía WebSockets, generación de comprobantes PDF, envío automatizado por WhatsApp y correo, y control de caja con reportes térmicos.',
+        detailDescription:
+          'El SG ERP es el sistema de gestión que desarrollamos para Mkapu Import, una importadora con operaciones en Lima. Centraliza en una sola plataforma el ciclo completo del negocio: cotizaciones, ventas, cuentas por cobrar, inventario y almacenes, compras, logística y caja en tiempo real.\n\nCada venta genera su comprobante en PDF y se envía automáticamente por WhatsApp y correo; el sistema se integra con RENIEC para validar datos y con SUNAT para la facturación electrónica. El control de caja incluye reportes y tickets para impresoras térmicas.\n\nPor dentro, el backend está construido como microservicios con arquitectura hexagonal en NestJS, comunicación en tiempo real por WebSockets y MySQL como base de datos. El frontend es una aplicación Angular con PrimeNG, y todo el entorno se despliega con Docker.\n\nEl objetivo fue reemplazar hojas de cálculo y procesos manuales por una operación trazable, con permisos por usuario y reportes al día. El sistema sigue evolucionando con nuevos módulos y mejoras según la operación diaria.',
         technologies: [
           'Angular',
           'HTML',
@@ -76,7 +78,18 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
           'Reniec Api',
           'Sunat Api',
         ],
-        images: [],
+        images: [
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796705357/1_yhmapc.webp',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796705361/2_espgpx.webp',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796705364/3_iifry9.webp',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796705377/4_pihrfi.webp',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796705373/5_mfjy58.webp',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796705381/6_mzfyte.webp',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796705384/7_yqotnt.webp',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796705387/8_blg8ux.webp',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796705390/9_h45ghc.webp',
+        ],
+        currentImageIndex: 0,
         videoUrl: 'https://...',
       },
       {
@@ -119,7 +132,10 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         description:
           'E-commerce de fontanería en línea con catálogo de productos, categorías y canales de contacto para cotizaciones. Desarrollado con Angular y desplegado en Vercel.',
         technologies: ['Angular', 'TypeScript', 'HTML', 'CSS', 'Vercel'],
-        images: [],
+        images: [
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796705411/1_kl0zzx.png',
+        ],
+        currentImageIndex: 0,
         liveUrl: 'https://ecommerce-whc-frontend.vercel.app',
       },
       {
@@ -193,7 +209,10 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         description:
           'SaaS multitenant para LUNORION Labs. Frontend en Angular con Signals, PrimeNG, Tailwind y SCSS; backend en Spring Boot con arquitectura Ports & Adapters y PostgreSQL.',
         technologies: ['Angular', 'TypeScript', 'Spring Boot', 'Java', 'PostgreSQL', 'Tailwind CSS'],
-        images: [],
+        images: [
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796705679/1_g7by3n.png',
+        ],
+        currentImageIndex: 0,
       },
       {
         id: 'tanish-ecommerce',

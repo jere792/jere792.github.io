@@ -1,6 +1,7 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import ProjectCarousel from '@/components/projects/ProjectCarousel';
+import ComingSoonDemo from '@/components/projects/ComingSoonDemo';
 import {
   PROJECT_SECTIONS,
   CATEGORY_LABELS,
@@ -81,15 +82,19 @@ const paragraphs = detailText.split(/\n\s*\n/);
                     </a>
                   )}
                   {project.videoUrl && (
-                    <a
-                      class="project-link link-video"
-                      href={project.videoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <i class="pi pi-play-circle"></i>
-                      Ver demo
-                    </a>
+                    project.videoUrl === 'https://...' ? (
+                      <ComingSoonDemo client:load />
+                    ) : (
+                      <a
+                        class="project-link link-video"
+                        href={project.videoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <i class="pi pi-play-circle"></i>
+                        Ver demo
+                      </a>
+                    )
                   )}
                 </div>
               )}
