@@ -19,10 +19,11 @@
   font-family: $font-mono;
   font-size: $fs-caption;
   font-weight: $fw-bold;
-  color: $text-on-accent;
-  background: $accent-blue;
-  border: $border-thin;
-  padding: 2px $space-3;
+  color: $accent-blue;
+  border: none;
+  border-bottom: 2px solid $accent-blue;
+  padding: 2px 0;
+  width: fit-content;
   text-transform: uppercase;
   letter-spacing: $ls-wider;
   i { font-size: $fs-caption; }
