@@ -315,8 +315,8 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         description:
           'App móvil (Flutter) para negocios que cobran con Yape/Plin: registra ventas con OCR de comprobantes, gestiona clientes, productos y reportes, y funciona offline con sincronización.',
         detailDescription:
-          'GuardaYa es una app móvil para negocios que cobran por Yape o Plin. El cajero fotografía el comprobante y la app registra la venta con cliente, monto, fecha y tipo de pago, sin tener que buscarlo después en WhatsApp.\n\nUsa dos lectores OCR: Google ML Kit funciona sin internet y Gemini AI mejora la precisión cuando hay conexión. El cambio es automático y el usuario puede corregir los datos antes de guardar. Si se cae la red, la venta se guarda en SQLite y se sincroniza al volver la conexión.\n\nEstá hecha con Flutter y Riverpod siguiendo Clean Architecture, con roles de administrador y empleado y pantallas de ventas, clientes, productos, empresas y reportes. Sigue en beta, con mejoras en curso.',
-        technologies: ['Flutter', 'Dart', 'Riverpod', 'Clean Architecture', 'SQLite', 'Google ML Kit', 'Gemini AI', 'go_router'],
+          'GuardaYa es una app móvil para negocios que cobran por Yape o Plin. El cajero fotografía el comprobante y la app registra la venta con cliente, monto, fecha y tipo de pago, sin tener que buscarlo después en WhatsApp.\n\nUsa dos lectores OCR: Google ML Kit funciona sin internet y Gemini AI mejora la precisión cuando hay conexión. El cambio es automático y el usuario puede corregir los datos antes de guardar. Si se cae la red, la venta se guarda en el propio teléfono y se sincroniza al volver la conexión.\n\nEstá hecha con Flutter y Riverpod siguiendo Clean Architecture, con roles de administrador y empleado y pantallas de ventas, clientes, productos, empresas y reportes. Sigue en beta, con mejoras en curso.',
+        technologies: ['Flutter', 'Dart', 'Riverpod', 'Clean Architecture', 'Google ML Kit', 'Gemini AI', 'go_router'],
         images: [
           'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796698337/1_gvxw7r.jpg',
         ],
