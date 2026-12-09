@@ -65,10 +65,22 @@ const tracks: Track[] = [
   },
 ];
 
-const learning = [
-  { title: 'Docker & Contenedores', source: 'docs oficiales + proyectos reales', percent: 29 },
-  { title: 'Astro Islands', source: 'docs.astro.build', percent: 75 },
-  { title: 'Design Systems (Figma)', source: 'referencias de Vercel + Linear', percent: 58 },
+const focus = [
+  {
+    icon: 'pi pi-box',
+    title: 'SaaS & ERP en producción',
+    detail: 'SG ERP y Guardaya: módulos, mejoras y soporte',
+  },
+  {
+    icon: 'pi pi-mobile',
+    title: 'Apps móviles',
+    detail: 'Flutter, OCR con IA y trabajo offline',
+  },
+  {
+    icon: 'pi pi-cloud',
+    title: 'Web & cloud',
+    detail: 'Astro, Next.js y despliegues en Cloudflare',
+  },
 ];
 
 const setup = [
@@ -92,6 +104,9 @@ const setup = [
       { icon: 'devicon-spring-plain colored', name: 'Spring Boot', detail: 'APIs' },
       { icon: 'devicon-astro-plain colored', name: 'Astro', detail: 'framework' },
       { icon: 'devicon-mysql-plain colored', name: 'MySQL', detail: 'DB principal' },
+      { icon: 'devicon-postgresql-plain colored', name: 'PostgreSQL', detail: 'DB relacional' },
+      { icon: 'devicon-flutter-plain colored', name: 'Flutter', detail: 'apps móviles' },
+      { icon: 'devicon-figma-plain colored', name: 'Figma', detail: 'UI/UX' },
     ],
   },
 ];
@@ -129,7 +144,7 @@ export function NowPage() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const lastUpdated = 'Marzo 2026';
+  const lastUpdated = 'Diciembre 2026';
   const mood =
     'En modo construcción: proyectos reales, 10mo ciclo y aprendiendo algo nuevo cada semana.';
 
@@ -408,22 +423,19 @@ export function NowPage() {
               </div>
             </section>
 
-            <section className="now-card learning-card">
+            <section className="now-card focus-card">
               <div className="section-label">
                 <span className="label-dot dot-green"></span>
-                <span className="label-comment">// learning_log</span>
+                <span className="label-comment">// foco_actual</span>
               </div>
-              <div className="learning-list">
-                {learning.map((item) => (
-                  <div key={item.title} className="learning-row">
-                    <div className="lr-top">
-                      <span className="lr-name">{item.title}</span>
-                      <span className="lr-pct">{item.percent}%</span>
+              <div className="focus-list">
+                {focus.map((item) => (
+                  <div key={item.title} className="focus-row">
+                    <i className={item.icon}></i>
+                    <div className="focus-text">
+                      <span className="focus-title">{item.title}</span>
+                      <span className="focus-detail">{item.detail}</span>
                     </div>
-                    <div className="lr-bar">
-                      <div className="lr-fill" style={{ width: item.percent + '%' }}></div>
-                    </div>
-                    <span className="lr-source">$ {item.source}</span>
                   </div>
                 ))}
               </div>
