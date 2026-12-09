@@ -268,7 +268,22 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         description:
           'Sitio web corporativo para CABA Ingeniería: servicios, proyectos, información institucional y canales de contacto.',
         technologies: ['Astro', 'TypeScript', 'SCSS'],
-        images: [],
+        images: [
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796789644/1_xd4gqj.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796789607/2_yqukxv.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796789631/3_ibbqtx.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796789636/4_avs09z.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796789627/5_ef9egl.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796789633/6_o3umtr.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796789623/7_ccsynh.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796789628/8_uipwpz.png',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796789637/9_yvsh4g.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796789603/10_bzkzvl.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796789604/11_vvg2jo.jpg',
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796789606/12_mb57rr.jpg',
+        ],
+        currentImageIndex: 0,
+        liveUrl: 'https://cabaingenieria.pages.dev/',
       },
       {
         id: 'solvegrades',
