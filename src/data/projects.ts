@@ -248,11 +248,16 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         type: 'ecommerce',
         title: 'Mayori Boutique',
         client: 'Mayori Boutique',
-        date: 'Por confirmar',
+        date: 'En construcción',
         description:
-          'E-commerce de moda con catálogo, colecciones y una experiencia de compra moderna. Desarrollado con Next.js y TypeScript.',
+          'E-commerce de moda con catálogo, colecciones y una experiencia de compra moderna. Desarrollado con Next.js y TypeScript. Actualmente en construcción, con modificaciones en camino.',
+        detailDescription:
+          'Mayori Boutique es una tienda online de moda con catálogo, colecciones y una experiencia de compra pensada para móvil. Está construida con Next.js y TypeScript.\n\nEl proyecto se encuentra en construcción: la base está lista y se están realizando modificaciones en el diseño y el flujo de compra. La imagen muestra el estado actual del sitio.',
         technologies: ['Next.js', 'TypeScript', 'SCSS'],
-        images: [],
+        images: [
+          'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796789044/1_s7rick.png',
+        ],
+        currentImageIndex: 0,
       },
       {
         id: 'caba-ingenieria',
