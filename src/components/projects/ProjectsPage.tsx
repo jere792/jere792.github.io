@@ -8,6 +8,22 @@ import {
   type ProjectSection,
   type ProjectType,
 } from '@/data/projects';
+import { useLang } from '@/i18n/useLang';
+import { projectsEn, datesEn } from '@/i18n/projects';
+
+const TYPE_LABELS_EN: Record<ProjectType, string> = {
+  erp: 'ERP',
+  landing: 'Landing',
+  ecommerce: 'E-commerce',
+  'app-mobile': 'App Mobile',
+  web: 'Web',
+};
+
+const CATEGORY_LABELS_EN: Record<ProjectCategory, string> = {
+  business: 'Business',
+  personal: 'Personal',
+  university: 'University',
+};
 
 type ProjectWithContext = Project & {
   category: ProjectCategory;
@@ -20,6 +36,14 @@ const getProjectTypes = (project: Project): ProjectType[] => {
 };
 
 export function ProjectsPage() {
+  const lang = useLang();
+  const typeLabels = lang === 'en' ? TYPE_LABELS_EN : TYPE_LABELS;
+  const categoryLabel = (category: ProjectCategory) =>
+    (lang === 'en' ? CATEGORY_LABELS_EN : CATEGORY_LABELS)[category];
+  const projectDescription = (project: Project) =>
+    lang === 'en' ? (projectsEn[project.id]?.description ?? project.description) : project.description;
+  const projectDate = (date: string) => (lang === 'en' ? (datesEn[date] ?? date) : date);
+
   const [lightboxProject, setLightboxProject] = useState<Project | null>(null);
   const [showControls, setShowControls] = useState(true);
   const [showComingSoonModal, setShowComingSoonModal] = useState(false);
@@ -50,8 +74,8 @@ export function ProjectsPage() {
       : allProjects.filter((project) => getProjectTypes(project).includes(activeType));
 
   const filterOptions: Array<{ value: ProjectType | 'all'; label: string }> = [
-    { value: 'all', label: 'Todos' },
-    ...Object.entries(TYPE_LABELS).map(([value, label]) => ({
+    { value: 'all', label: lang === 'en' ? 'All' : 'Todos' },
+    ...Object.entries(typeLabels).map(([value, label]) => ({
       value: value as ProjectType,
       label,
     })),
@@ -160,7 +184,7 @@ export function ProjectsPage() {
         </div>
         <div className="code-content">
           <header className="projects-header">
-            <h1 className="page-title"># Proyectos</h1>
+            <h1 className="page-title">{lang === 'en' ? '# Projects' : '# Proyectos'}</h1>
           </header>
 
           <div className="projects-toolbar">
@@ -176,7 +200,7 @@ export function ProjectsPage() {
               ))}
             </div>
             <span className="projects-count">
-              {filteredProjects.length} proyecto{filteredProjects.length !== 1 ? 's' : ''}
+              {filteredProjects.length} {lang === 'en' ? 'projects' : 'proyectos'}
             </span>
           </div>
 
@@ -220,15 +244,19 @@ export function ProjectsPage() {
                   ) : (
                     <div className="image-placeholder">
                       <i className="pi pi-image"></i>
-                      <span>Imágenes referenciales próximamente</span>
+                      <span>
+                        {lang === 'en'
+                          ? 'Reference images coming soon'
+                          : 'Imágenes referenciales próximamente'}
+                      </span>
                     </div>
                   )}
                   <span className={`tile-type type-${project.type}`}>
                     {getProjectTypes(project)
-                      .map((type) => TYPE_LABELS[type])
+                      .map((type) => typeLabels[type])
                       .join(' · ')}
                   </span>
-                  <span className="tile-category">{project.categoryLabel}</span>
+                  <span className="tile-category">{categoryLabel(project.category)}</span>
                   {project.images.length > 1 && (
                     <span className="tile-photo-count">
                       <i className="pi pi-images"></i> {project.images.length}
@@ -239,10 +267,10 @@ export function ProjectsPage() {
                 <div className="tile-body">
                   <div className="tile-meta">
                     <span>{project.client}</span>
-                    <span>{project.date}</span>
+                    <span>{projectDate(project.date)}</span>
                   </div>
                   <h2 className="tile-title">{project.title}</h2>
-                  <p className="tile-desc">{project.description}</p>
+                  <p className="tile-desc">{projectDescription(project)}</p>
 
                   <div className="tech-badges">
                     {project.technologies.slice(0, 5).map((tech) => (
@@ -266,7 +294,7 @@ export function ProjectsPage() {
                           onClick={(event) => event.stopPropagation()}
                         >
                           <i className="pi pi-external-link"></i>
-                          Ver proyecto
+                          {lang === 'en' ? 'View project' : 'Ver proyecto'}
                         </a>
                       )}
                       {project.videoUrl && (
@@ -278,7 +306,7 @@ export function ProjectsPage() {
                           }}
                         >
                           <i className="pi pi-play-circle"></i>
-                          Ver demo
+                          {lang === 'en' ? 'View demo' : 'Ver demo'}
                         </button>
                       )}
                       {project.images.length > 0 && (
@@ -290,7 +318,7 @@ export function ProjectsPage() {
                           }}
                         >
                           <i className="pi pi-images"></i>
-                          Ver imágenes
+                          {lang === 'en' ? 'View images' : 'Ver imágenes'}
                         </button>
                       )}
                     </div>
@@ -303,7 +331,7 @@ export function ProjectsPage() {
           {filteredProjects.length === 0 && (
             <div className="projects-empty">
               <i className="pi pi-search"></i>
-              <p>No hay proyectos en esta categoría.</p>
+              <p>{lang === 'en' ? 'No projects in this category.' : 'No hay proyectos en esta categoría.'}</p>
             </div>
           )}
         </div>
@@ -319,7 +347,7 @@ export function ProjectsPage() {
           </span>
         </div>
         <div className="status-right">
-          <span>{filteredProjects.length} proyectos</span>
+          <span>{filteredProjects.length} {lang === 'en' ? 'projects' : 'proyectos'}</span>
         </div>
       </div>
 

@@ -9,6 +9,7 @@ import {
   type Project,
   type ProjectCategory,
 } from '@/data/projects';
+import { projectsEn, datesEn, typeLabelsEn, categoryLabelsEn } from '@/i18n/projects';
 import '@/styles/pages/projects.scss';
 import '@/styles/pages/project-detail.scss';
 
@@ -32,12 +33,20 @@ const types = [project.type, ...(project.types ?? [])].filter(
   (value, index, list) => list.indexOf(value) === index,
 );
 const typeLabel = types.map((type) => TYPE_LABELS[type]).join(' · ');
+const typeLabelEn = types.map((type) => typeLabelsEn[type] ?? type).join(' · ');
 const categoryLabel = CATEGORY_LABELS[category];
+const categoryLabelEn = categoryLabelsEn[category] ?? categoryLabel;
 const detailText = project.detailDescription ?? project.description;
+const detailTextEn =
+  projectsEn[project.id]?.detailDescription ??
+  projectsEn[project.id]?.description ??
+  detailText;
 const paragraphs = detailText.split(/\n\s*\n/);
+const paragraphsEn = detailTextEn.split(/\n\s*\n/);
+const dateEn = datesEn[project.date] ?? project.date;
 ---
 
-<Layout title={`${project.title} | Proyectos | Jeremy Anton`} description={project.description}>
+<Layout title={`${project.title} | Projects | Jeremy Anton`} description={project.description}>
   <div class="projects-container detail-page">
     <div class="code-editor">
       <div class="line-numbers">
@@ -46,22 +55,36 @@ const paragraphs = detailText.split(/\n\s*\n/);
       <div class="code-content">
         <a class="pd-back" href="/projects/">
           <i class="pi pi-arrow-left"></i>
-          Volver a proyectos
+          <span data-i18n="pd.back">Volver a proyectos</span>
         </a>
 
         <header class="pd-head">
           <div class="pd-layout">
             <div class="pd-info">
               <div class="pd-meta">
-                <span class={`tile-type type-${project.type}`}>{typeLabel}</span>
-                <span class="tile-category">{categoryLabel}</span>
+                <span class={`tile-type type-${project.type}`}>
+                  <span class="lang-es">{typeLabel}</span>
+                  <span class="lang-en">{typeLabelEn}</span>
+                </span>
+                <span class="tile-category">
+                  <span class="lang-es">{categoryLabel}</span>
+                  <span class="lang-en">{categoryLabelEn}</span>
+                </span>
                 <span class="pd-meta-item">{project.client}</span>
-                <span class="pd-meta-item">{project.date}</span>
+                <span class="pd-meta-item">
+                  <span class="lang-es">{project.date}</span>
+                  <span class="lang-en">{dateEn}</span>
+                </span>
               </div>
 
               <h1 class="pd-title">{project.title}</h1>
               <div class="pd-desc">
-                {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                <div class="lang-es">
+                  {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
+                <div class="lang-en">
+                  {paragraphsEn.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
               </div>
 
               <div class="tech-badges">
@@ -78,7 +101,7 @@ const paragraphs = detailText.split(/\n\s*\n/);
                       rel="noopener noreferrer"
                     >
                       <i class="pi pi-external-link"></i>
-                      Ver proyecto
+                      <span data-i18n="pd.viewProject">Ver proyecto</span>
                     </a>
                   )}
                   {project.videoUrl && (
@@ -92,7 +115,7 @@ const paragraphs = detailText.split(/\n\s*\n/);
                         rel="noopener noreferrer"
                       >
                         <i class="pi pi-play-circle"></i>
-                        Ver demo
+                        <span data-i18n="pd.viewDemo">Ver demo</span>
                       </a>
                     )
                   )}
@@ -103,13 +126,13 @@ const paragraphs = detailText.split(/\n\s*\n/);
             <section class="pd-gallery-section">
               <h2 class="pd-section-title">
                 <i class="pi pi-images"></i>
-                Galería
+                <span data-i18n="pd.gallery">Galería</span>
               </h2>
 
               {project.images.length > 0 ? (
                 <ProjectCarousel client:load images={project.images} title={project.title} />
               ) : (
-                <p class="pd-empty">Imágenes referenciales próximamente.</p>
+                <p class="pd-empty" data-i18n="pd.empty">Imágenes referenciales próximamente.</p>
               )}
             </section>
           </div>
@@ -123,7 +146,7 @@ const paragraphs = detailText.split(/\n\s*\n/);
         <span><i class="pi pi-tag"></i> {project.client}</span>
       </div>
       <div class="status-right">
-        <span>{project.images.length} imágenes</span>
+        <span>{project.images.length} <span data-i18n="pd.images">imágenes</span></span>
       </div>
     </div>
   </div>

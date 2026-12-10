@@ -1,11 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLang } from '@/i18n/useLang';
 
 interface Props {
   images: string[];
   title: string;
 }
 
+const copy = {
+  es: { hint: 'Usa ← → o las miniaturas para navegar' },
+  en: { hint: 'Use ← → or the thumbnails to navigate' },
+};
+
 export default function ProjectCarousel({ images, title }: Props) {
+  const lang = useLang();
   const [index, setIndex] = useState(0);
   const [zoom, setZoom] = useState(false);
   const stripRef = useRef<HTMLDivElement>(null);
@@ -122,7 +129,7 @@ export default function ProjectCarousel({ images, title }: Props) {
                 <h3>{title}</h3>
               </div>
               <div className="controls-center">
-                <span className="pd-zoom-hint">Usa ← → o las miniaturas para navegar</span>
+                <span className="pd-zoom-hint">{copy[lang].hint}</span>
               </div>
               <div className="controls-right">
                 <span className="counter">

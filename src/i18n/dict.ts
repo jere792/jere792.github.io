@@ -40,6 +40,13 @@ export const dict: Record<Lang, Record<string, string>> = {
     'contact.s4': 'Integración de APIs REST y GraphQL',
     'contact.s5': 'Consultoría técnica en React, Next.js y NestJS',
     'contact.s6': 'Optimización de bases de datos',
+
+    'pd.back': 'Volver a proyectos',
+    'pd.gallery': 'Galería',
+    'pd.viewProject': 'Ver proyecto',
+    'pd.viewDemo': 'Ver demo',
+    'pd.images': 'imágenes',
+    'pd.empty': 'Imágenes referenciales próximamente.',
   },
   en: {
     'home.available': 'Available for projects',
@@ -80,6 +87,13 @@ export const dict: Record<Lang, Record<string, string>> = {
     'contact.s4': 'REST and GraphQL API integration',
     'contact.s5': 'Technical consulting in React, Next.js and NestJS',
     'contact.s6': 'Database optimization',
+
+    'pd.back': 'Back to projects',
+    'pd.gallery': 'Gallery',
+    'pd.viewProject': 'View project',
+    'pd.viewDemo': 'View demo',
+    'pd.images': 'images',
+    'pd.empty': 'Reference images coming soon.',
   },
 };
 

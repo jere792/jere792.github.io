@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import type * as React from 'react';
+import { useLang } from '@/i18n/useLang';
 
 interface Track {
   song: string;
@@ -65,61 +66,128 @@ const tracks: Track[] = [
   },
 ];
 
-const focus = [
-  {
-    icon: 'pi pi-box',
-    title: 'SaaS & ERP en producción',
-    detail: 'SG ERP y Guardaya: módulos, mejoras y soporte',
-  },
-  {
-    icon: 'pi pi-mobile',
-    title: 'Apps móviles',
-    detail: 'Flutter, OCR con IA y trabajo offline',
-  },
-  {
-    icon: 'pi pi-cloud',
-    title: 'Web & cloud',
-    detail: 'Astro, Next.js y despliegues en Cloudflare',
-  },
-];
-
-const setup = [
-  {
-    category: 'editor',
-    items: [
-      { icon: 'devicon-vscode-plain colored', name: 'VS Code', detail: 'One Dark Pro' },
-      { icon: 'devicon-github-original', name: 'GitHub', detail: 'control de versiones' },
-      { icon: 'devicon-powershell-plain colored', name: 'PowerShell', detail: 'terminal principal' },
+const copy = {
+  es: {
+    subtitle: '// Lo que está pasando en mi vida ahora mismo.',
+    lastUpdated: 'Diciembre 2026',
+    musicTitle: 'Ver mis canciones',
+    note: 'No todo está bien, pero el código sí. Hay días donde todo pesa un poco más de lo normal, pero abrir el editor, ver el proyecto avanzar y aprender algo nuevo es lo que me recuerda para qué estoy haciendo todo esto. Estoy en 10mo ciclo, a un paso de terminar la carrera, con proyectos reales corriendo en paralelo. No es fácil equilibrar todo, pero cada semana encuentro la forma. Construyendo, aprendiendo, avanzando - aunque sea de a poco.',
+    focusLabel: '// foco_actual',
+    focus: [
+      {
+        icon: 'pi pi-box',
+        title: 'SaaS & ERP en producción',
+        detail: 'SG ERP y Guardaya: módulos, mejoras y soporte',
+      },
+      {
+        icon: 'pi pi-mobile',
+        title: 'Apps móviles',
+        detail: 'Flutter, OCR con IA y trabajo offline',
+      },
+      {
+        icon: 'pi pi-cloud',
+        title: 'Web & cloud',
+        detail: 'Astro, Next.js y despliegues en Cloudflare',
+      },
     ],
-  },
-  {
-    category: 'stack_diario',
-    items: [
-      { icon: 'devicon-react-original colored', name: 'React 19+', detail: 'frontend' },
-      { icon: 'devicon-nextjs-plain colored', name: 'Next.js', detail: 'frontend' },
-      { icon: 'devicon-angular-plain colored', name: 'Angular', detail: 'frontend' },
-      { icon: 'devicon-typescript-plain colored', name: 'TypeScript', detail: 'siempre tipado' },
-      { icon: 'devicon-nestjs-plain colored', name: 'NestJS', detail: 'backend' },
-      { icon: 'devicon-java-plain colored', name: 'Java', detail: 'backend' },
-      { icon: 'devicon-spring-plain colored', name: 'Spring Boot', detail: 'APIs' },
-      { icon: 'devicon-astro-plain colored', name: 'Astro', detail: 'framework' },
-      { icon: 'devicon-mysql-plain colored', name: 'MySQL', detail: 'DB principal' },
-      { icon: 'devicon-postgresql-plain colored', name: 'PostgreSQL', detail: 'DB relacional' },
-      { icon: 'devicon-flutter-plain colored', name: 'Flutter', detail: 'apps móviles' },
-      { icon: 'devicon-figma-plain colored', name: 'Figma', detail: 'UI/UX' },
+    setup: [
+      {
+        category: 'editor',
+        items: [
+          { icon: 'devicon-vscode-plain colored', name: 'VS Code', detail: 'One Dark Pro' },
+          { icon: 'devicon-github-original', name: 'GitHub', detail: 'control de versiones' },
+          { icon: 'devicon-powershell-plain colored', name: 'PowerShell', detail: 'terminal principal' },
+        ],
+      },
+      {
+        category: 'stack_diario',
+        items: [
+          { icon: 'devicon-react-original colored', name: 'React 19+', detail: 'frontend' },
+          { icon: 'devicon-nextjs-plain colored', name: 'Next.js', detail: 'frontend' },
+          { icon: 'devicon-angular-plain colored', name: 'Angular', detail: 'frontend' },
+          { icon: 'devicon-typescript-plain colored', name: 'TypeScript', detail: 'siempre tipado' },
+          { icon: 'devicon-nestjs-plain colored', name: 'NestJS', detail: 'backend' },
+          { icon: 'devicon-java-plain colored', name: 'Java', detail: 'backend' },
+          { icon: 'devicon-spring-plain colored', name: 'Spring Boot', detail: 'APIs' },
+          { icon: 'devicon-astro-plain colored', name: 'Astro', detail: 'framework' },
+          { icon: 'devicon-mysql-plain colored', name: 'MySQL', detail: 'DB principal' },
+          { icon: 'devicon-postgresql-plain colored', name: 'PostgreSQL', detail: 'DB relacional' },
+          { icon: 'devicon-flutter-plain colored', name: 'Flutter', detail: 'apps móviles' },
+          { icon: 'devicon-figma-plain colored', name: 'Figma', detail: 'UI/UX' },
+        ],
+      },
     ],
+    mood: 'En modo construcción: proyectos reales, 10mo ciclo y aprendiendo algo nuevo cada semana.',
+    playing: 'reproduciendo',
+    paused: 'pausado',
+    volume: 'Volumen',
+    lyricsNotFound: '// letra no encontrada',
+    selectSong: '// selecciona una canción',
+    songs: '// canciones',
+    songsCount: (n: number) => `${n} canciones · cloudinary`,
+    lima: 'Lima, Perú',
   },
-];
-
-const personalNote =
-  'No todo está bien, pero el código sí. ' +
-  'Hay días donde todo pesa un poco más de lo normal, ' +
-  'pero abrir el editor, ver el proyecto avanzar y aprender algo nuevo ' +
-  'es lo que me recuerda para qué estoy haciendo todo esto. ' +
-  'Estoy en 10mo ciclo, a un paso de terminar la carrera, ' +
-  'con proyectos reales corriendo en paralelo. ' +
-  'No es fácil equilibrar todo, pero cada semana encuentro la forma. ' +
-  'Construyendo, aprendiendo, avanzando - aunque sea de a poco.';
+  en: {
+    subtitle: '// What is happening in my life right now.',
+    lastUpdated: 'December 2026',
+    musicTitle: 'See my songs',
+    note: 'Not everything is fine, but the code is. There are days when everything weighs a little more than usual, but opening the editor, watching the project move forward and learning something new is what reminds me why I am doing all this. I am in my 10th semester, one step away from finishing my degree, with real projects running in parallel. It is not easy to balance everything, but every week I find a way. Building, learning, moving forward - even if only a little.',
+    focusLabel: '// current_focus',
+    focus: [
+      {
+        icon: 'pi pi-box',
+        title: 'SaaS & ERP in production',
+        detail: 'SG ERP and Guardaya: modules, improvements and support',
+      },
+      {
+        icon: 'pi pi-mobile',
+        title: 'Mobile apps',
+        detail: 'Flutter, AI-powered OCR and offline work',
+      },
+      {
+        icon: 'pi pi-cloud',
+        title: 'Web & cloud',
+        detail: 'Astro, Next.js and Cloudflare deployments',
+      },
+    ],
+    setup: [
+      {
+        category: 'editor',
+        items: [
+          { icon: 'devicon-vscode-plain colored', name: 'VS Code', detail: 'One Dark Pro' },
+          { icon: 'devicon-github-original', name: 'GitHub', detail: 'version control' },
+          { icon: 'devicon-powershell-plain colored', name: 'PowerShell', detail: 'main terminal' },
+        ],
+      },
+      {
+        category: 'daily_stack',
+        items: [
+          { icon: 'devicon-react-original colored', name: 'React 19+', detail: 'frontend' },
+          { icon: 'devicon-nextjs-plain colored', name: 'Next.js', detail: 'frontend' },
+          { icon: 'devicon-angular-plain colored', name: 'Angular', detail: 'frontend' },
+          { icon: 'devicon-typescript-plain colored', name: 'TypeScript', detail: 'always typed' },
+          { icon: 'devicon-nestjs-plain colored', name: 'NestJS', detail: 'backend' },
+          { icon: 'devicon-java-plain colored', name: 'Java', detail: 'backend' },
+          { icon: 'devicon-spring-plain colored', name: 'Spring Boot', detail: 'APIs' },
+          { icon: 'devicon-astro-plain colored', name: 'Astro', detail: 'framework' },
+          { icon: 'devicon-mysql-plain colored', name: 'MySQL', detail: 'main DB' },
+          { icon: 'devicon-postgresql-plain colored', name: 'PostgreSQL', detail: 'relational DB' },
+          { icon: 'devicon-flutter-plain colored', name: 'Flutter', detail: 'mobile apps' },
+          { icon: 'devicon-figma-plain colored', name: 'Figma', detail: 'UI/UX' },
+        ],
+      },
+    ],
+    mood: 'Under construction: real projects, 10th semester and learning something new every week.',
+    playing: 'playing',
+    paused: 'paused',
+    volume: 'Volume',
+    lyricsNotFound: '// lyrics not found',
+    selectSong: '// select a song',
+    songs: '// songs',
+    songsCount: (n: number) => `${n} songs · cloudinary`,
+    lima: 'Lima, Peru',
+  },
+} as const;
 
 function parseLrc(lrc: string): LrcLine[] {
   const lines: LrcLine[] = [];
@@ -141,12 +209,13 @@ function fmt(ms: number): string {
 }
 
 export function NowPage() {
+  const lang = useLang();
+  const c = copy[lang];
   const audioRef = useRef<HTMLAudioElement>(null);
   const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const lastUpdated = 'Diciembre 2026';
-  const mood =
-    'En modo construcción: proyectos reales, 10mo ciclo y aprendiendo algo nuevo cada semana.';
+  const lastUpdated = c.lastUpdated;
+  const mood = c.mood;
 
   const [showModal, setShowModal] = useState(false);
   const [currentTrack, setCurrentTrack] = useState<Track | null>(null);
@@ -371,9 +440,9 @@ export function NowPage() {
             <div className="header-top">
               <div>
                 <h1 className="page-title"># /now</h1>
-                <p className="page-subtitle">// Lo que está pasando en mi vida ahora mismo.</p>
+                <p className="page-subtitle">{c.subtitle}</p>
               </div>
-              <button className="music-btn" onClick={openModal} title="Ver mis canciones">
+              <button className="music-btn" onClick={openModal} title={c.musicTitle}>
                 <svg viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.623.623 0 01-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 11-.277-1.215c3.809-.87 7.076-.496 9.712 1.115a.623.623 0 01.207.857zm1.223-2.722a.78.78 0 01-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 01-.973-.519.781.781 0 01.52-.973c3.632-1.102 8.147-.568 11.233 1.329a.78.78 0 01.257 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.937.937 0 11-.543-1.793c3.563-1.08 9.484-.872 13.22 1.37a.937.937 0 01-.06 1.58z" />
                 </svg>
@@ -386,7 +455,8 @@ export function NowPage() {
             </div>
             <p className="last-updated">
               <i className="pi pi-refresh"></i>
-              Última actualización: <span className="update-date">{lastUpdated}</span>
+              {lang === 'en' ? 'Last updated:' : 'Última actualización:'}{' '}
+              <span className="update-date">{lastUpdated}</span>
             </p>
           </header>
 
@@ -395,7 +465,7 @@ export function NowPage() {
               <span className="label-dot dot-pink"></span>
               <span className="label-comment">// nota_personal.txt</span>
             </div>
-            <p className="note-text">{personalNote}</p>
+            <p className="note-text">{c.note}</p>
             <span className="note-sign">— Jeremy, {lastUpdated}</span>
           </section>
 
@@ -406,7 +476,7 @@ export function NowPage() {
                 <span className="label-comment">// workspace.config</span>
               </div>
               <div className="workspace-block">
-                {setup.map((cat) => (
+                {c.setup.map((cat) => (
                   <div key={cat.category} className="ws-group">
                     <span className="ws-cat">{cat.category}:</span>
                     <div className="ws-items">
@@ -426,10 +496,10 @@ export function NowPage() {
             <section className="now-card focus-card">
               <div className="section-label">
                 <span className="label-dot dot-green"></span>
-                <span className="label-comment">// foco_actual</span>
+                <span className="label-comment">{c.focusLabel}</span>
               </div>
               <div className="focus-list">
-                {focus.map((item) => (
+                {c.focus.map((item) => (
                   <div key={item.title} className="focus-row">
                     <i className={item.icon}></i>
                     <div className="focus-text">
@@ -458,7 +528,7 @@ export function NowPage() {
             <i className="pi pi-check-circle"></i> now.md
           </span>
           <span>
-            <i className="pi pi-map-marker"></i> Lima, Perú
+            <i className="pi pi-map-marker"></i> {c.lima}
           </span>
         </div>
         <div className="status-right">
@@ -491,7 +561,7 @@ export function NowPage() {
                     <div className="np-meta">
                       <span className="np-status">
                         <span className={`np-dot ${isPlaying ? 'active' : ''}`}></span>
-                        {isPlaying ? 'reproduciendo' : 'pausado'}
+                        {isPlaying ? c.playing : c.paused}
                       </span>
                       <span className="np-song">{currentTrack.song}</span>
                       <span className="np-artist">{currentTrack.artist}</span>
@@ -515,7 +585,7 @@ export function NowPage() {
                       <button
                         className="ctrl-btn"
                         onClick={() => setShowVolume(!showVolume)}
-                        title="Volumen"
+                        title={c.volume}
                       >
                         <i className={volumeIcon}></i>
                       </button>
@@ -556,7 +626,7 @@ export function NowPage() {
                     {lyricsNotFound && !lyricsLoading && (
                       <div className="lyrics-nf">
                         <i className="pi pi-search"></i>
-                        <span>// letra no encontrada</span>
+                        <span>{c.lyricsNotFound}</span>
                       </div>
                     )}
                     {!lyricsLoading && lyrics.length > 0 && (
@@ -576,11 +646,11 @@ export function NowPage() {
               ) : (
                 <div className="no-track">
                   <i className="pi pi-headphones"></i>
-                  <span>// selecciona una canción</span>
+                  <span>{c.selectSong}</span>
                 </div>
               )}
 
-              <div className="modal-divider">// canciones</div>
+              <div className="modal-divider">{c.songs}</div>
 
               <div className="track-list">
                 {tracks.map((track, i) => (
@@ -609,7 +679,7 @@ export function NowPage() {
             <audio ref={audioRef} onEnded={onEnded}></audio>
 
             <div className="modal-status">
-              <span>{tracks.length} canciones · cloudinary</span>
+              <span>{c.songsCount(tracks.length)}</span>
               {currentTrack && (
                 <span>
                   {fmt(currentMs)} / {fmt(durationMs)}

@@ -1,5 +1,6 @@
 ---
 import { PROJECT_SECTIONS } from '@/data/projects';
+import { projectsEn, datesEn } from '@/i18n/projects';
 import './RecentProjects.scss';
 
 const recentProjects = PROJECT_SECTIONS.flatMap((section) => section.projects)
@@ -49,12 +50,16 @@ const getCategoryColor = (index: number) => colors[index] ?? '#58a6ff';
             <div class="card-meta">
               <span class="card-date">
                 <i class="pi pi-calendar"></i>
-                {project.date}
+                <span class="lang-es">{project.date}</span>
+                <span class="lang-en">{datesEn[project.date] ?? project.date}</span>
               </span>
               <span class="card-client">{project.client}</span>
             </div>
             <h3 class="card-title">{project.title}</h3>
-            <p class="card-desc">{project.description}</p>
+            <p class="card-desc">
+              <span class="lang-es">{project.description}</span>
+              <span class="lang-en">{projectsEn[project.id]?.description ?? project.description}</span>
+            </p>
             <div class="card-techs">
               {project.technologies.slice(0, 4).map((tech) => (
                 <span class="tech-badge">{tech}</span>
