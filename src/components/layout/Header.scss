@@ -80,3 +80,12 @@
     }
   }
 }
+
+@media (max-width: 640px) {
+  .title-bar { display: none; }
+
+  .window-right {
+    gap: 0.5rem;
+    .icon { display: none; }
+  }
+}
