@@ -1,0 +1,33 @@
+@use 'styles/variables' as *;
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background: $bg-elevated;
+  border: 2px solid $border-default;
+  border-radius: $radius-md;
+}
+
+.lang-btn {
+  min-width: 28px;
+  padding: 1px 6px;
+  font-family: $font-soft;
+  font-size: 0.7rem;
+  font-weight: $fw-semibold;
+  letter-spacing: 0.5px;
+  color: $text-secondary;
+  background: transparent;
+  border: 0;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: $transition-fast;
+
+  &:hover { color: $text-primary; }
+
+  &.is-active {
+    background: $accent-blue;
+    color: $text-on-accent;
+  }
+}

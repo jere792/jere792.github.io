@@ -33,7 +33,7 @@ const skills = {
       </div>
 
       <div class="code-content">
-        <h1 class="page-title"># Sobre Mí</h1>
+        <h1 class="page-title" data-i18n="about.title"># Sobre Mí</h1>
 
         <div class="main-layout">
           <div class="left-column">
@@ -46,7 +46,7 @@ const skills = {
 
               <div class="status-badge">
                 <span class="status-dot"></span>
-                Disponible para oportunidades
+                <span data-i18n="about.available">Disponible para oportunidades</span>
               </div>
 
               <div class="info-list">
@@ -72,11 +72,11 @@ const skills = {
                 </div>
                 <div class="info-item">
                   <span class="info-key">degree:</span>
-                  <span class="info-value">&quot;Ing. de Sistemas&quot;</span>
+                  <span class="info-value" data-i18n="about.degree">&quot;Ing. de Sistemas&quot;</span>
                 </div>
                 <div class="info-item">
                   <span class="info-key">semester:</span>
-                  <span class="info-value">&quot;10mo ciclo&quot;</span>
+                  <span class="info-value" data-i18n="about.semester">&quot;10mo ciclo&quot;</span>
                 </div>
                 <div class="info-item">
                   <span class="info-key">focus:</span>
@@ -90,13 +90,13 @@ const skills = {
             <div class="section">
               <p class="code-comment">// About Me</p>
               <div class="about-text">
-                <p>
+                <p data-i18n-html="about.p1">
                   Soy <strong class="name">Jeremy Yazid Anton Rojas</strong>, estudiante de décimo
                   ciclo de Ingeniería de Sistemas Computacionales en la
                   <strong class="university"> Universidad Privada del Norte</strong>, enfocado en el
                   desarrollo de aplicaciones web modernas y administración de sistemas.
                 </p>
-                <p>
+                <p data-i18n-html="about.p2">
                   Me especializo en desarrollo
                   <strong class="tech"> full stack con React, Next.js, Angular y Java</strong>, creando
                   interfaces modernas y responsivas con
@@ -107,7 +107,7 @@ const skills = {
                   <strong class="tech"> SEO técnico, rendimiento web y accesibilidad</strong> en
                   cada proyecto.
                 </p>
-                <p>
+                <p data-i18n-html="about.p3">
                   Mis repositorios combinan principalmente
                   <strong class="tech"> TypeScript, Java, SCSS, HTML, JavaScript y CSS</strong>,
                   reflejando mi perfil full stack entre frontend y backend.
@@ -116,7 +116,7 @@ const skills = {
             </div>
 
             <div class="section">
-              <p class="code-comment">// Stack Tecnológico</p>
+              <p class="code-comment" data-i18n="about.stackComment">// Stack Tecnológico</p>
               <div class="tech-stack">
                 {
                   Object.entries(skills).map(([category, techs]) => (

@@ -31,6 +31,18 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" href={favicon} />
     <link rel="canonical" href={canonical} />
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem('sg-lang');
+          const lang = stored === 'en' ? 'en' : 'es';
+          document.documentElement.dataset.lang = lang;
+          document.documentElement.lang = lang;
+        } catch {
+          document.documentElement.dataset.lang = 'es';
+        }
+      })();
+    </script>
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
@@ -50,5 +62,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
       <slot />
     </Main>
     <Footer />
+    <script>
+      import '@/i18n/client';
+    </script>
   </body>
 </html>

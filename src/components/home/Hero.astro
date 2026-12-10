@@ -8,7 +8,7 @@ import './Hero.scss';
     <div class="hero-content">
       <span class="availability-chip">
         <span class="avail-dot"></span>
-        Disponible para proyectos
+        <span data-i18n="home.available">Disponible para proyectos</span>
       </span>
 
       <h1 class="hero-name">
@@ -20,14 +20,14 @@ import './Hero.scss';
         <span class="cursor">|</span>
       </h1>
       <p class="hero-role">{USER_INFO.role}</p>
-      <p class="hero-description">{USER_INFO.description}</p>
+      <p class="hero-description" data-i18n="home.desc">{USER_INFO.description}</p>
 
       <div class="cta-buttons">
         <a class="btn-raised" href="/projects/">
-          Ver Proyectos <i class="pi pi-arrow-right"></i>
+          <span data-i18n="home.cta.projects">Ver Proyectos</span> <i class="pi pi-arrow-right"></i>
         </a>
         <a class="btn-outlined" href="/contact/">
-          Contáctame <i class="pi pi-envelope"></i>
+          <span data-i18n="home.cta.contact">Contáctame</span> <i class="pi pi-envelope"></i>
         </a>
       </div>
 

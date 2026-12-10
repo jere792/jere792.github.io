@@ -14,12 +14,12 @@ const getCategoryColor = (index: number) => colors[index] ?? '#58a6ff';
     <div class="header-left">
       <span class="eyebrow">
         <i class="pi pi-code"></i>
-        En desarrollo
+        <span data-i18n="home.recent.eyebrow">En desarrollo</span>
       </span>
-      <h2 class="section-title">Proyectos Recientes</h2>
+      <h2 class="section-title" data-i18n="home.recent.title">Proyectos Recientes</h2>
     </div>
     <a class="btn-more" href="/projects/">
-      <span>Ver todos</span>
+      <span data-i18n="home.recent.viewAll">Ver todos</span>
       <i class="pi pi-arrow-right"></i>
     </a>
   </div>
@@ -37,12 +37,12 @@ const getCategoryColor = (index: number) => colors[index] ?? '#58a6ff';
             <div class="card-overlay">
               <span class="overlay-label">
                 <i class="pi pi-external-link"></i>
-                Ver proyecto
+                <span data-i18n="home.recent.viewProject">Ver proyecto</span>
               </span>
             </div>
             <div class="card-status">
               <span class="status-dot"></span>
-              En desarrollo
+              <span data-i18n="home.recent.status">En desarrollo</span>
             </div>
           </div>
           <div class="card-body">
@@ -72,7 +72,7 @@ const getCategoryColor = (index: number) => colors[index] ?? '#58a6ff';
   <div class="bottom-cta">
     <a class="btn-all" href="/projects/">
       <i class="pi pi-folder-open"></i>
-      <span>Ver todos los proyectos</span>
+      <span data-i18n="home.recent.all">Ver todos los proyectos</span>
       <i class="pi pi-arrow-right"></i>
     </a>
   </div>

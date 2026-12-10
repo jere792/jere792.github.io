@@ -84,7 +84,7 @@ const profileJson = `{
 
       <div class="code-content">
         <header class="contact-header">
-          <h1 class="page-title"># Contacto</h1>
+          <h1 class="page-title" data-i18n="contact.title"># Contacto</h1>
           <p class="page-subtitle">// Let&apos;s connect and create innovative solutions</p>
         </header>
 
@@ -130,7 +130,9 @@ const profileJson = `{
                   </p>
                   <div class="terminal-output">
                     <ul class="services-list">
-                      {services.map((service) => <li>{service}</li>)}
+                      {services.map((service, index) => (
+                        <li data-i18n={`contact.s${index + 1}`}>{service}</li>
+                      ))}
                     </ul>
                   </div>
                 </div>
@@ -141,7 +143,7 @@ const profileJson = `{
               <div class="social-card">
                 <h2 class="social-title">
                   <i class="pi pi-share-alt"></i>
-                  # Canales de Comunicación
+                  <span data-i18n="contact.channels"># Canales de Comunicación</span>
                 </h2>
 
                 <div class="social-links">
@@ -165,7 +167,7 @@ const profileJson = `{
 
                 <div class="contact-note">
                   <i class="pi pi-info-circle"></i>
-                  <p>
+                  <p data-i18n-html="contact.note">
                     <strong>Horario de respuesta:</strong> {profile.response_time}<br />
                     Para colaboraciones profesionales o consultas técnicas, el contacto preferido es
                     por <strong>{profile.preferred_contact}</strong>.
