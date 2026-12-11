@@ -213,6 +213,7 @@ export function NowPage() {
   const c = copy[lang];
   const audioRef = useRef<HTMLAudioElement>(null);
   const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const editorRef = useRef<HTMLDivElement>(null);
 
   const lastUpdated = c.lastUpdated;
   const mood = c.mood;
@@ -229,6 +230,7 @@ export function NowPage() {
   const [currentLyricIdx, setCurrentLyricIdx] = useState(-1);
   const [lyricsLoading, setLyricsLoading] = useState(false);
   const [lyricsNotFound, setLyricsNotFound] = useState(false);
+  const [lineCount, setLineCount] = useState(39);
 
   const audio = audioRef.current;
 
@@ -424,14 +426,32 @@ export function NowPage() {
     };
   }, [stopTick]);
 
+  // Ajusta la columna decorativa de números a la altura real del editor
+  useEffect(() => {
+    const editor = editorRef.current;
+    if (!editor) return;
+
+    const update = () => {
+      const lineHeight = 24.5; // 0.875rem * 1.75
+      const padding = 64; // 2rem arriba + 2rem abajo
+      const count = Math.floor((editor.clientHeight - padding) / lineHeight);
+      setLineCount(Math.max(1, count));
+    };
+
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(editor);
+    return () => observer.disconnect();
+  }, []);
+
   const volumeIcon =
     volume === 0 ? 'pi pi-volume-off' : volume < 50 ? 'pi pi-volume-down' : 'pi pi-volume-up';
 
   return (
     <div className="now-container">
-      <div className="code-editor">
+      <div className="code-editor" ref={editorRef}>
         <div className="line-numbers">
-          {Array.from({ length: 39 }, (_, i) => (
+          {Array.from({ length: lineCount }, (_, i) => (
             <span key={i}>{i + 1}</span>
           ))}
         </div>

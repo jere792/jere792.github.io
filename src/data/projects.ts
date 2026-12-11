@@ -17,6 +17,10 @@ export interface Project {
   currentImageIndex?: number;
   liveUrl?: string;
   videoUrl?: string;
+  /** Aparece en la sección de destacados de /projects/ */
+  featured?: boolean;
+  /** La primera captura es vertical (celular) y se trata como mockup */
+  portrait?: boolean;
 }
 
 export type ProjectCategory = 'business' | 'personal' | 'university';
@@ -56,13 +60,13 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         id: 'mkapu',
         type: 'erp',
         title: 'SG ERP',
-        client: 'Mkapu-Import S.A.C.',
+        client: 'Solvegrades',
         ruc: '20613016946',
         date: 'Diciembre 2025 - Actual',
         description:
-          'ERP empresarial completo para empresa importadora con operaciones en Lima. Cubre el ciclo completo de negocio: cotizaciones, ventas, cuentas por cobrar, logística y caja en tiempo real. Arquitectura de microservicios hexagonal con NestJS, comunicación en tiempo real vía WebSockets, generación de comprobantes PDF, envío automatizado por WhatsApp y correo, y control de caja con reportes térmicos.',
+          'ERP SaaS single tenant para empresa importadora con operaciones en Lima. Cubre el ciclo completo de negocio: cotizaciones, ventas, cuentas por cobrar, logística y caja en tiempo real. Arquitectura de microservicios hexagonal con NestJS, comunicación en tiempo real vía WebSockets, generación de comprobantes PDF, envío automatizado por WhatsApp y correo, y control de caja con reportes térmicos.',
         detailDescription:
-          'El SG ERP es el sistema de gestión que desarrollamos para Mkapu Import, una importadora con operaciones en Lima. Centraliza en una sola plataforma el ciclo completo del negocio: cotizaciones, ventas, cuentas por cobrar, inventario y almacenes, compras, logística y caja en tiempo real.\n\nCada venta genera su comprobante en PDF y se envía automáticamente por WhatsApp y correo; el sistema se integra con RENIEC para validar datos y con SUNAT para la facturación electrónica. El control de caja incluye reportes y tickets para impresoras térmicas.\n\nPor dentro, el backend está construido como microservicios con arquitectura hexagonal en NestJS, comunicación en tiempo real por WebSockets y MySQL como base de datos. El frontend es una aplicación Angular con PrimeNG, y todo el entorno se despliega con Docker.\n\nEl objetivo fue reemplazar hojas de cálculo y procesos manuales por una operación trazable, con permisos por usuario y reportes al día. El sistema sigue evolucionando con nuevos módulos y mejoras según la operación diaria.',
+          'El SG ERP es un SaaS single tenant: una instancia dedicada que desarrollamos para Mkapu Import, una importadora con operaciones en Lima. Centraliza en una sola plataforma el ciclo completo del negocio: cotizaciones, ventas, cuentas por cobrar, inventario y almacenes, compras, logística y caja en tiempo real.\n\nCada venta genera su comprobante en PDF y se envía automáticamente por WhatsApp y correo; el sistema se integra con RENIEC para validar datos y con SUNAT para la facturación electrónica. El control de caja incluye reportes y tickets para impresoras térmicas.\n\nPor dentro, el backend está construido como microservicios con arquitectura hexagonal en NestJS, comunicación en tiempo real por WebSockets y MySQL como base de datos. El frontend es una aplicación Angular con PrimeNG, y todo el entorno se despliega con Docker.\n\nEl objetivo fue reemplazar hojas de cálculo y procesos manuales por una operación trazable, con permisos por usuario y reportes al día. El sistema sigue evolucionando con nuevos módulos y mejoras según la operación diaria.',
         technologies: [
           'Angular',
           'HTML',
@@ -91,6 +95,7 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         ],
         currentImageIndex: 0,
         videoUrl: 'https://...',
+        featured: true,
       },
       {
         id: 'vestizo',
@@ -98,9 +103,11 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         title: 'Vestizo Moda',
         client: 'SEGAL UP MODA S.A.C.',
         ruc: '20610150277',
-        date: 'Marzo 2026',
+        date: 'Julio - Septiembre 2026',
         description:
           'Sistema completo de e-commerce de moda femenina desarrollado con React y Next.js, con estilos en SCSS, imágenes optimizadas en Cloudinary y despliegue en Cloudflare. Incluye catálogo de prendas por colecciones, páginas de información, blog y preguntas frecuentes. El flujo de compra redirige directamente al WhatsApp del vendedor al seleccionar una prenda, con atención personalizada y envíos a todo el Perú. Acepta Visa, Yape y Plin.',
+        detailDescription:
+          'Vestizo Moda es la tienda online de moda femenina de SEGAL UP MODA. Reúne las colecciones de prendas, páginas de información, blog y preguntas frecuentes en una experiencia pensada primero para móvil, con imágenes optimizadas en Cloudinary y despliegue en Cloudflare.\n\nEl flujo de compra está simplificado: al seleccionar una prenda, la clienta es dirigida al WhatsApp del vendedor con el detalle del producto, lo que permite una atención personalizada y envíos a todo el Perú. El pago se coordina por Visa, Yape o Plin.\n\nEl frontend está construido con React y Next.js, con estilos en SCSS y componentes reutilizables. El reto fue mantener una estética editorial y ligera sin sacrificar velocidad: imágenes responsivas, carga diferida y una navegación clara entre colecciones.',
         technologies: ['Next.js', 'React', 'SCSS', 'Cloudinary', 'Cloudflare'],
         images: [
           'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794106036/1_ipneq3.png',
@@ -122,15 +129,18 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         ],
         currentImageIndex: 0,
         liveUrl: 'https://vestizomoda.com',
+        featured: true,
       },
       {
         id: 'gasfiteria',
         type: 'ecommerce',
         title: 'Gasfitería en Línea',
         client: 'WHC',
-        date: 'Por confirmar',
+        date: 'Abril - Mayo 2026',
         description:
           'E-commerce de fontanería en línea con catálogo de productos, categorías y canales de contacto para cotizaciones. Desarrollado con Angular y desplegado en Vercel.',
+        detailDescription:
+          'Gasfitería en Línea es el catálogo online de WHC para productos de fontanería. Organiza los artículos por categorías y presenta fichas con la información de cada producto, pensado para que el cliente encuentre lo que necesita y solicite una cotización.\n\nLa web incluye canales de contacto directo para consultas y cotizaciones, y un diseño responsive que funciona bien en móvil. Está desarrollada con Angular y TypeScript, con una estructura de componentes que facilita agregar productos y categorías.\n\nEl despliegue en Vercel permite entregas rápidas y actualizaciones continuas. El reto fue ordenar un catálogo amplio y técnico en una navegación simple, clara y fácil de recorrer.',
         technologies: ['Angular', 'TypeScript', 'HTML', 'CSS', 'Vercel'],
         images: [
           'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796705411/1_kl0zzx.png',
@@ -144,7 +154,7 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         types: ['landing', 'web'],
         title: 'Zona Fade',
         client: 'SG Asthetix',
-        date: 'Por confirmar',
+        date: 'Abril - Mayo 2026',
         description:
           'Sitio web de la barbería SG Asthetix (Zona Fade) desarrollado con Next.js y desplegado en Cloudflare. Presenta los servicios con precio y duración, reserva de turnos online, galería de cortes, equipo de barbers, locales con mapa, tienda de productos con carrito y un programa de fidelidad donde cada visita suma puntos canjeables por recompensas. Incluye contacto directo por WhatsApp y contenido multimedia gestionado en Cloudinary.',
         detailDescription:
@@ -176,8 +186,8 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         id: 'mkpu-ecommerce',
         type: 'ecommerce',
         title: 'MKPU Ecommerce',
-        client: 'Mkapu-Import S.A.C.',
-        date: 'Por confirmar',
+        client: 'Mkapu-Import',
+        date: 'Marzo - Abril 2026',
         description:
           'E-commerce de Mkapu Import: catálogo de productos importados por categorías y marcas, ficha con galería, carrito y pedido por WhatsApp, blog, libro de reclamaciones y panel administrativo para gestionar todo el contenido. Hecho con Next.js y desplegado en Cloudflare.',
         detailDescription:
@@ -208,6 +218,8 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         date: 'Por confirmar',
         description:
           'SaaS multitenant para LUNORION Labs. Frontend en Angular con Signals, PrimeNG, Tailwind y SCSS; backend en Spring Boot con arquitectura Ports & Adapters y PostgreSQL.',
+        detailDescription:
+          'Lunorion Labs es una plataforma SaaS multitenant: una base pensada para que distintas organizaciones operen con sus propios usuarios, roles y datos, aislados entre sí.\n\nEl frontend está construido en Angular con Signals para el manejo de estado, PrimeNG para los componentes de interfaz, y Tailwind y SCSS para el diseño. El backend usa Spring Boot con arquitectura Ports & Adapters (hexagonal) y PostgreSQL como base de datos relacional.\n\nEl proyecto prioriza la separación de responsabilidades, la trazabilidad de la información y la escalabilidad del modelo multitenant. El reto fue diseñar una base sólida que permita incorporar nuevas funcionalidades sin comprometer el aislamiento de datos entre clientes.',
         technologies: ['Angular', 'TypeScript', 'Spring Boot', 'Java', 'PostgreSQL', 'Tailwind CSS'],
         images: [
           'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796705679/1_g7by3n.png',
@@ -219,9 +231,11 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         type: 'ecommerce',
         title: 'Tanish Ecommerce',
         client: 'Tanish',
-        date: 'Por confirmar',
+        date: 'Agosto - Diciembre 2026',
         description:
           'Tienda online con catálogo de productos, carrito y flujo de compra, enfocada en una experiencia visual limpia y directa.',
+        detailDescription:
+          'Tanish Ecommerce es una tienda online de productos con catálogo, carrito y flujo de compra. La propuesta prioriza una experiencia visual limpia y directa, con navegación simple y fichas claras.\n\nEstá desarrollada con Next.js y TypeScript, con estilos en SCSS. La estructura de componentes permite reutilizar tarjetas, filtros y bloques de contenido, y el renderizado del framework ayuda a mantener buenas cargas y SEO.\n\nEl proyecto se enfoca en reducir la fricción del recorrido de compra: del catálogo al carrito y del carrito al pedido, con una interfaz consistente en desktop y móvil.',
         technologies: ['Next.js', 'TypeScript', 'SCSS'],
         images: [
           'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796788873/1_jmf2wt.png',
@@ -264,9 +278,11 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         type: 'landing',
         title: 'CABA Ingeniería',
         client: 'CABA Ingeniería',
-        date: 'Por confirmar',
+        date: 'Diciembre 2026',
         description:
           'Sitio web corporativo para CABA Ingeniería: servicios, proyectos, información institucional y canales de contacto.',
+        detailDescription:
+          'CABA Ingeniería es el sitio corporativo de una empresa de ingeniería. Presenta los servicios, los proyectos realizados, la información institucional y los canales de contacto en una estructura clara y profesional.\n\nLa web está construida con Astro y TypeScript, con estilos en SCSS y componentes reutilizables. El enfoque está en el rendimiento: páginas ligeras, HTML estático y carga rápida, con una navegación directa entre secciones.\n\nEl diseño prioriza la confianza: jerarquía tipográfica, bloques de proyectos con imágenes y llamadas a la acción para contactar o solicitar una propuesta. El reto fue ordenar información técnica y corporativa sin saturar al visitante.',
         technologies: ['Astro', 'TypeScript', 'SCSS'],
         images: [
           'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796789644/1_xd4gqj.png',
@@ -291,7 +307,7 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         types: ['landing', 'web'],
         title: 'Solvegrades Technology',
         client: 'Solvegrades Technology',
-        date: '2026',
+        date: 'Octubre 2026',
         description:
           'Landing corporativa de Solvegrades Technology: servicios de e-commerce, sistemas de gestión, apps móviles y software a medida, casos de estudio, proceso de trabajo y contacto. Bilingüe español/inglés y desplegada en Cloudflare.',
         detailDescription:
@@ -327,6 +343,8 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         date: 'Febrero 2026',
         description:
           'Plataforma híbrida desarrollada para la Hackathon Ethereum Lima, enfocada en blockchain, para reportar pesca ilegal en tiempo real y orientada a pescadores y comunidades costeras del Perú. Permite enviar reportes anónimos con foto, video y geolocalización GPS, funciona en modo offline sincronizando al recuperar señal e incluye monitoreo de floraciones algales (HABs). Cada reporte verificado y las recompensas quedan registrados de forma inmutable y con prueba criptográfica en Arbitrum Sepolia, con wallet donde se acreditan los puntos por reportes verificados.',
+        detailDescription:
+          'OceanEyesApp es una plataforma híbrida, web y móvil, creada para la Hackathon Ethereum Lima. Su objetivo es que pescadores y comunidades costeras del Perú reporten pesca ilegal en tiempo real, incluso cuando no tienen conexión a internet.\n\nLa app permite enviar reportes anónimos con foto, video y geolocalización GPS. Si no hay señal, el reporte se guarda en el dispositivo y se sincroniza al recuperar la conexión. También incluye monitoreo de floraciones algales (HABs) para alertar a las comunidades costeras.\n\nCada reporte verificado y sus recompensas quedan registrados de forma inmutable en Arbitrum Sepolia, con prueba criptográfica, y una wallet acredita los puntos por reportes válidos. El frontend se construyó con React y React Native sobre Expo, con Firebase y Cloudflare para la infraestructura y Cloudinary para los medios.\n\nEl reto fue combinar una experiencia móvil sencilla con tecnología blockchain, funcionamiento offline y validación de reportes, sin perder claridad para usuarios con conectividad limitada.',
         technologies: ['React', 'React Native', 'Expo', 'Firebase', 'Cloudflare', 'Cloudinary'],
         images: [
           'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794107527/1_fbmb5e.png',
@@ -349,18 +367,19 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         ],
         currentImageIndex: 0,
         liveUrl: 'https://ocean-eyes.solvegrades.workers.dev/',
+        featured: true,
       },
       {
         id: 'comunidev',
         type: 'app-mobile',
         types: ['app-mobile', 'web'],
         title: 'ComuniDev',
-        client: 'Proyecto Personal',
-        date: 'Por confirmar',
+        client: 'Proyecto Universitario',
+        date: 'Agosto - Diciembre 2026',
         description:
-          'App híbrida (web + móvil): red social profesional y bolsa de empleo para desarrolladores, reclutadores y empresas. Frontend Angular, backend Spring Boot con GraphQL/REST y app móvil.',
+          'App híbrida (web + móvil) nacida en un hackathon: red social profesional y bolsa de empleo para desarrolladores, reclutadores y empresas. Frontend Angular, backend Spring Boot con GraphQL/REST y app móvil.',
         detailDescription:
-          'ComuniDev es una aplicación híbrida —web y móvil— concebida como red social profesional y bolsa de empleo para el ecosistema tech. Reúne en un mismo lugar el perfil del desarrollador, la publicación de contenido técnico y la búsqueda de oportunidades laborales, conectando talento con reclutadores y empresas sin fricción.\n\nLa plataforma web está construida con Angular y TypeScript, con componentes reutilizables, rutas protegidas y gestión de estado para sesiones, perfiles y publicaciones. El backend, desarrollado en Spring Boot con Java, expone una API híbrida GraphQL/REST que centraliza usuarios, ofertas, postulaciones, notificaciones y moderación de contenido, con autenticación por tokens y roles para candidatos, reclutadores y administradores. La mensajería, las notificaciones y el feed se actualizan en tiempo real mediante WebSockets, sin recargar la página.\n\nLa app móvil replica la experiencia principal: consultar el feed, recibir alertas de nuevas ofertas y postular desde el teléfono. La interfaz apuesta por una lectura clara del código, navegación rápida y un tema oscuro coherente con el mundo del desarrollo. Incluye landing pública, registro e inicio de sesión, panel de empleos, perfiles con stack tecnológico y un sistema de publicaciones con interacción social.\n\nEl proyecto incorpora además un módulo alineado con el ODS 12 (Producción y consumo responsables): un espacio para donar e intercambiar equipos y componentes electrónicos entre la comunidad, alargando su vida útil y reduciendo los residuos electrónicos.\n\nEntre los retos técnicos destacan la sincronización entre web y móvil sobre un mismo backend, el modelado de relaciones sociales y de reclutamiento en GraphQL, y la definición de una identidad visual consistente en ambos formatos.',
+          'ComuniDev es una aplicación híbrida —web y móvil— nacida en un hackathon y concebida como red social profesional y bolsa de empleo para el ecosistema tech. Reúne en un mismo lugar el perfil del desarrollador, la publicación de contenido técnico y la búsqueda de oportunidades laborales, conectando talento con reclutadores y empresas sin fricción.\n\nLa plataforma web está construida con Angular y TypeScript, con componentes reutilizables, rutas protegidas y gestión de estado para sesiones, perfiles y publicaciones. El backend, desarrollado en Spring Boot con Java, expone una API híbrida GraphQL/REST que centraliza usuarios, ofertas, postulaciones, notificaciones y moderación de contenido, con autenticación por tokens y roles para candidatos, reclutadores y administradores. La mensajería, las notificaciones y el feed se actualizan en tiempo real mediante WebSockets, sin recargar la página.\n\nLa app móvil replica la experiencia principal: consultar el feed, recibir alertas de nuevas ofertas y postular desde el teléfono. La interfaz apuesta por una lectura clara del código, navegación rápida y un tema oscuro coherente con el mundo del desarrollo. Incluye landing pública, registro e inicio de sesión, panel de empleos, perfiles con stack tecnológico y un sistema de publicaciones con interacción social.\n\nEl proyecto incorpora además un módulo alineado con el ODS 12 (Producción y consumo responsables): un espacio para donar e intercambiar equipos y componentes electrónicos entre la comunidad, alargando su vida útil y reduciendo los residuos electrónicos.\n\nEntre los retos técnicos destacan la sincronización entre web y móvil sobre un mismo backend, el modelado de relaciones sociales y de reclutamiento en GraphQL, y la definición de una identidad visual consistente en ambos formatos.',
         technologies: ['Angular', 'TypeScript', 'Spring Boot', 'Java', 'GraphQL', 'WebSockets', 'App móvil'],
         images: [
           // Landing page
@@ -398,7 +417,7 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         types: ['app-mobile'],
         title: 'Guardaya',
         client: 'Por confirmar',
-        date: 'Por confirmar',
+        date: 'En construcción',
         description:
           'App móvil (Flutter) para negocios que cobran con Yape/Plin: registra ventas con OCR de comprobantes, gestiona clientes, productos y reportes, y funciona offline con sincronización.',
         detailDescription:
@@ -408,6 +427,7 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
           'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1796698337/1_gvxw7r.jpg',
         ],
         currentImageIndex: 0,
+        portrait: true,
       },
     ],
   },
@@ -420,11 +440,13 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
       {
         id: 'comunired',
         type: 'web',
-        title: 'Comunired.exe',
+        title: 'Comunired',
         client: 'Proyecto Universitario',
         date: 'Julio - Noviembre 2025',
         description:
           'Red social interactiva de reportes ciudadanos destinada al uso de municipalidades. Desarrollada con arquitectura moderna, implementa comunicación en tiempo real mediante GraphQL y Apollo Client, con gestión dinámica de servicios en MongoDB.',
+        detailDescription:
+          'Comunired.exe es una red social de reportes ciudadanos pensada para municipalidades. Los vecinos publican incidencias y la comuna gestiona las respuestas en un mismo espacio, con una experiencia cercana a una red social.\n\nEl sistema implementa comunicación en tiempo real mediante GraphQL y Apollo Client, y organiza los servicios de forma dinámica sobre MongoDB. El frontend está construido con Angular y el backend con Spring Boot.\n\nEl proyecto incluye publicación de reportes, interacción entre usuarios y administración de servicios municipales. Las imágenes se gestionan en Cloudinary.\n\nEl reto fue modelar una red social orientada a reportes ciudadanos y flujos de atención municipal, manteniendo actualizaciones en tiempo real y una interfaz comprensible para vecinos y funcionarios.',
         technologies: [
           'Angular',
           'GraphQl',
@@ -457,9 +479,11 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         type: 'web',
         title: 'Lead UPN',
         client: 'Universidad Privada del Norte',
-        date: 'Por confirmar',
+        date: 'Septiembre 2026',
         description:
           'Auki, el mentor IA de LEAD UPN para el Discover Day: una experiencia interactiva donde el visitante conversa con una mascota guía y, tras unas preguntas, descubre cuál de los cinco pilares del ecosistema LEAD es para él y cuál es su ruta. Incluye animaciones, fondo estelar, modo claro/oscuro, diseño responsive y captura de prospectos.',
+        detailDescription:
+          'Lead UPN es una experiencia interactiva creada para el Discover Day de la Universidad Privada del Norte. El visitante conversa con Auki, una mascota guía con IA, y tras unas preguntas descubre cuál de los cinco pilares del ecosistema LEAD es para él y cuál es su ruta.\n\nLa experiencia incluye animaciones, un fondo estelar, modo claro/oscuro, diseño responsive y captura de prospectos, de modo que el equipo de admisión puede dar seguimiento a los interesados.\n\nEstá construida con Next.js, React y TypeScript, con contenido multimedia en Cloudinary y despliegue en Cloudflare Pages. El reto fue convertir un cuestionario en una conversación fluida y entretenida, cuidando el rendimiento y la claridad en móvil.',
         technologies: ['Next.js', 'React', 'IA', 'TypeScript', 'Cloudinary', 'Cloudflare Pages'],
         images: [
           'https://res.cloudinary.com/dpnxbnqxu/image/upload/v1794110030/1_cj3mj0.png',

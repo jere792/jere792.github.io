@@ -25,6 +25,37 @@ const CATEGORY_LABELS_EN: Record<ProjectCategory, string> = {
   university: 'University',
 };
 
+const EXPLORE_META: Record<
+  ProjectType,
+  { icon: string; descriptionEs: string; descriptionEn: string }
+> = {
+  erp: {
+    icon: 'pi pi-box',
+    descriptionEs: 'Sistemas de gestión, ventas e inventario',
+    descriptionEn: 'Management, sales and inventory systems',
+  },
+  landing: {
+    icon: 'pi pi-window-maximize',
+    descriptionEs: 'Páginas de aterrizaje y sitios corporativos',
+    descriptionEn: 'Landing pages and corporate sites',
+  },
+  ecommerce: {
+    icon: 'pi pi-shopping-cart',
+    descriptionEs: 'Tiendas online y catálogos de productos',
+    descriptionEn: 'Online stores and product catalogs',
+  },
+  'app-mobile': {
+    icon: 'pi pi-mobile',
+    descriptionEs: 'Aplicaciones móviles e híbridas',
+    descriptionEn: 'Mobile and hybrid applications',
+  },
+  web: {
+    icon: 'pi pi-globe',
+    descriptionEs: 'Plataformas y sitios web a medida',
+    descriptionEn: 'Custom web platforms and sites',
+  },
+};
+
 type ProjectWithContext = Project & {
   category: ProjectCategory;
   categoryLabel: string;
@@ -47,8 +78,10 @@ export function ProjectsPage() {
   const [lightboxProject, setLightboxProject] = useState<Project | null>(null);
   const [showControls, setShowControls] = useState(true);
   const [showComingSoonModal, setShowComingSoonModal] = useState(false);
-  const [activeType, setActiveType] = useState<ProjectType | 'all'>('all');
+  const [activeType, setActiveType] = useState<ProjectType | 'all' | null>(null);
+  const [lineCount, setLineCount] = useState(20);
   const controlsTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const contentRef = useRef<HTMLDivElement | null>(null);
 
   const [sections] = useState<ProjectSection[]>(() =>
     PROJECT_SECTIONS.map((section) => ({
@@ -69,21 +102,36 @@ export function ProjectsPage() {
   );
 
   const filteredProjects =
-    activeType === 'all'
-      ? allProjects
-      : allProjects.filter((project) => getProjectTypes(project).includes(activeType));
+    activeType === null
+      ? []
+      : activeType === 'all'
+        ? allProjects
+        : allProjects.filter((project) => getProjectTypes(project).includes(activeType));
 
-  const filterOptions: Array<{ value: ProjectType | 'all'; label: string }> = [
-    { value: 'all', label: lang === 'en' ? 'All' : 'Todos' },
-    ...Object.entries(typeLabels).map(([value, label]) => ({
-      value: value as ProjectType,
-      label,
-    })),
-  ];
+  const exploreTypes = Object.keys(typeLabels) as ProjectType[];
+  const typeCount = (type: ProjectType) =>
+    allProjects.filter((project) => getProjectTypes(project).includes(type)).length;
+
+  const projectCountLabel = (count: number) => {
+    if (lang === 'en') return `${count} ${count === 1 ? 'project' : 'projects'}`;
+    return `${count} ${count === 1 ? 'proyecto' : 'proyectos'}`;
+  };
+
+  const openType = (type: ProjectType | 'all') => {
+    setActiveType(type);
+    requestAnimationFrame(() => {
+      document.getElementById('projects-results')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
+  };
 
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get('highlight');
     if (!id) return;
+
+    setActiveType('all');
 
     const highlightTimeout = setTimeout(() => {
       const el = document.getElementById('project-' + id);
@@ -95,6 +143,25 @@ export function ProjectsPage() {
     }, 300);
 
     return () => clearTimeout(highlightTimeout);
+  }, []);
+
+  // Ajusta la columna decorativa de números a la altura real del editor
+  useEffect(() => {
+    const inner = contentRef.current;
+    const editor = inner?.closest('.code-editor') as HTMLElement | null;
+    if (!editor) return;
+
+    const update = () => {
+      const lineHeight = 24.5; // 0.875rem * 1.75
+      const padding = 64; // 2rem arriba + 2rem abajo
+      const count = Math.floor((editor.clientHeight - padding) / lineHeight);
+      setLineCount(Math.max(1, count));
+    };
+
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(editor);
+    return () => observer.disconnect();
   }, []);
 
   const openVideoOrModal = useCallback((url: string) => {
@@ -174,166 +241,241 @@ export function ProjectsPage() {
   const [, setTick] = useState(0);
   const forceUpdate = () => setTick((t) => t + 1);
 
+  const renderProjectCard = (project: ProjectWithContext, options?: { featured?: boolean }) => (
+    <article
+      key={project.id}
+      id={`project-${project.id}`}
+      className={`project-tile tile-${project.type} category-${project.category}${project.portrait ? ' tile-portrait' : ''}`}
+    >
+      <a
+        className="tile-detail-link"
+        href={`/projects/${project.id}/`}
+        aria-label={`Ver detalle de ${project.title}`}
+      ></a>
+      <div
+        className={`tile-media ${project.images.length === 0 ? 'tile-media-empty' : ''}${project.images.length > 1 ? ' has-thumbs' : ''}`}
+      >
+        <div className="tile-main">
+          {project.images.length > 0 ? (
+            <>
+              <img
+                src={getCurrentImage(project)}
+                alt=""
+                aria-hidden="true"
+                className="tile-bg"
+                loading="lazy"
+              />
+              <img
+                src={getCurrentImage(project)}
+                alt={project.title}
+                className="tile-img"
+                onLoad={(e) =>
+                  e.currentTarget.classList.toggle(
+                    'is-portrait',
+                    e.currentTarget.naturalHeight > e.currentTarget.naturalWidth,
+                  )
+                }
+                loading="lazy"
+              />
+            </>
+          ) : (
+            <div className="image-placeholder">
+              <i className="pi pi-image"></i>
+              <span>
+                {lang === 'en'
+                  ? 'Reference images coming soon'
+                  : 'Imágenes referenciales próximamente'}
+              </span>
+            </div>
+          )}
+          <span className={`tile-type type-${project.type}`}>
+            {getProjectTypes(project)
+              .map((type) => typeLabels[type])
+              .join(' · ')}
+          </span>
+          <span className="tile-category">{categoryLabel(project.category)}</span>
+          {options?.featured && (
+            <span className="tile-featured">
+              <i className="pi pi-star-fill"></i> {lang === 'en' ? 'Featured' : 'Destacado'}
+            </span>
+          )}
+          {project.images.length > 1 && (
+            <span className="tile-photo-count">
+              <i className="pi pi-images"></i> {project.images.length}
+            </span>
+          )}
+        </div>
+
+        {project.images.length > 1 && (
+          <div className="tile-thumbs" aria-hidden="true">
+            {project.images.slice(1, 4).map((image, index) => (
+              <img key={`${project.id}-thumb-${index}`} src={image} alt="" loading="lazy" />
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="tile-body">
+        <div className="tile-meta">
+          <span>{project.client}</span>
+          <span>{projectDate(project.date)}</span>
+        </div>
+        <h2 className="tile-title">{project.title}</h2>
+        <p className="tile-desc">{projectDescription(project)}</p>
+
+        <div className="tech-badges">
+          {project.technologies.slice(0, 5).map((tech) => (
+            <span key={tech} className="tech-badge">
+              {tech}
+            </span>
+          ))}
+          {project.technologies.length > 5 && (
+            <span className="tech-badge">+{project.technologies.length - 5}</span>
+          )}
+        </div>
+
+        {(project.liveUrl || project.videoUrl || project.images.length > 0) && (
+          <div className="tile-actions">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-link link-live"
+                onClick={(event) => event.stopPropagation()}
+              >
+                <i className="pi pi-external-link"></i>
+                {lang === 'en' ? 'View project' : 'Ver proyecto'}
+              </a>
+            )}
+            {project.videoUrl && (
+              <button
+                className="project-link link-video"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  openVideoOrModal(project.videoUrl!);
+                }}
+              >
+                <i className="pi pi-play-circle"></i>
+                {lang === 'en' ? 'View demo' : 'Ver demo'}
+              </button>
+            )}
+            {project.images.length > 0 && (
+              <button
+                className="project-link link-gallery"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  openLightbox(project);
+                }}
+              >
+                <i className="pi pi-images"></i>
+                {lang === 'en' ? 'View images' : 'Ver imágenes'}
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+    </article>
+  );
+
   return (
     <div className="projects-container">
       <div className="code-editor">
         <div className="line-numbers">
-          {Array.from({ length: 120 }, (_, i) => (
+          {Array.from({ length: lineCount }, (_, i) => (
             <span key={i}>{i + 1}</span>
           ))}
         </div>
         <div className="code-content">
-          <header className="projects-header">
-            <h1 className="page-title">{lang === 'en' ? '# Projects' : '# Proyectos'}</h1>
-          </header>
+          <div className="code-content-inner" ref={contentRef}>
+            <header className="projects-header">
+              <h1 className="page-title">{lang === 'en' ? '# Projects' : '# Proyectos'}</h1>
+            </header>
 
-          <div className="projects-toolbar">
-            <div className="projects-filters">
-              {filterOptions.map((option) => (
+            <section className="projects-explore" id="projects-explore">
+              <div className="explore-layout">
+                <h2 className="projects-section-title">
+                  {lang === 'en' ? '// Explore by category' : '// Explorar por categoría'}
+                </h2>
+                <div className="explore-grid">
                 <button
-                  key={option.value}
-                  className={`filter-btn ${activeType === option.value ? 'active' : ''}`}
-                  onClick={() => setActiveType(option.value)}
+                  className={`explore-card explore-card--all ${activeType === 'all' ? 'active' : ''}`}
+                  onClick={() => openType('all')}
+                  aria-pressed={activeType === 'all'}
                 >
-                  {option.label}
-                </button>
-              ))}
-            </div>
-            <span className="projects-count">
-              {filteredProjects.length} {lang === 'en' ? 'projects' : 'proyectos'}
-            </span>
-          </div>
-
-          <div className="projects-grid-modern">
-            {filteredProjects.map((project) => (
-              <article
-                key={project.id}
-                id={`project-${project.id}`}
-                className={`project-tile tile-${project.type} category-${project.category}`}
-              >
-                <a
-                  className="tile-detail-link"
-                  href={`/projects/${project.id}/`}
-                  aria-label={`Ver detalle de ${project.title}`}
-                ></a>
-                <div
-                  className={`tile-media ${project.images.length === 0 ? 'tile-media-empty' : ''}`}
-                >
-                  {project.images.length > 0 ? (
-                    <>
-                      <img
-                        src={getCurrentImage(project)}
-                        alt=""
-                        aria-hidden="true"
-                        className="tile-bg"
-                        loading="lazy"
-                      />
-                      <img
-                        src={getCurrentImage(project)}
-                        alt={project.title}
-                        className="tile-img"
-                        onLoad={(e) =>
-                          e.currentTarget.classList.toggle(
-                            'is-portrait',
-                            e.currentTarget.naturalHeight > e.currentTarget.naturalWidth,
-                          )
-                        }
-                        loading="lazy"
-                      />
-                    </>
-                  ) : (
-                    <div className="image-placeholder">
-                      <i className="pi pi-image"></i>
-                      <span>
-                        {lang === 'en'
-                          ? 'Reference images coming soon'
-                          : 'Imágenes referenciales próximamente'}
-                      </span>
-                    </div>
-                  )}
-                  <span className={`tile-type type-${project.type}`}>
-                    {getProjectTypes(project)
-                      .map((type) => typeLabels[type])
-                      .join(' · ')}
+                  <span className="explore-icon">
+                    <i className="pi pi-th-large"></i>
                   </span>
-                  <span className="tile-category">{categoryLabel(project.category)}</span>
-                  {project.images.length > 1 && (
-                    <span className="tile-photo-count">
-                      <i className="pi pi-images"></i> {project.images.length}
+                  <span className="explore-copy">
+                    <span className="explore-name">
+                      {lang === 'en' ? 'All projects' : 'Todos los proyectos'}
                     </span>
-                  )}
-                </div>
+                    <span className="explore-desc">
+                      {lang === 'en' ? 'The full portfolio' : 'Todo el portafolio'}
+                    </span>
+                  </span>
+                  <span className="explore-count">{allProjects.length}</span>
+                </button>
 
-                <div className="tile-body">
-                  <div className="tile-meta">
-                    <span>{project.client}</span>
-                    <span>{projectDate(project.date)}</span>
-                  </div>
-                  <h2 className="tile-title">{project.title}</h2>
-                  <p className="tile-desc">{projectDescription(project)}</p>
-
-                  <div className="tech-badges">
-                    {project.technologies.slice(0, 5).map((tech) => (
-                      <span key={tech} className="tech-badge">
-                        {tech}
+                {exploreTypes.map((type) => (
+                  <button
+                    key={type}
+                    className={`explore-card explore-card--${type} ${activeType === type ? 'active' : ''}`}
+                    onClick={() => openType(type)}
+                    aria-pressed={activeType === type}
+                  >
+                    <span className="explore-icon">
+                      <i className={EXPLORE_META[type].icon}></i>
+                    </span>
+                    <span className="explore-copy">
+                      <span className="explore-name">{typeLabels[type]}</span>
+                      <span className="explore-desc">
+                        {lang === 'en'
+                          ? EXPLORE_META[type].descriptionEn
+                          : EXPLORE_META[type].descriptionEs}
                       </span>
-                    ))}
-                    {project.technologies.length > 5 && (
-                      <span className="tech-badge">+{project.technologies.length - 5}</span>
-                    )}
-                  </div>
+                    </span>
+                    <span className="explore-count">{projectCountLabel(typeCount(type))}</span>
+                  </button>
+                ))}
+                </div>
+              </div>
+            </section>
 
-                  {(project.liveUrl || project.videoUrl || project.images.length > 0) && (
-                    <div className="tile-actions">
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="project-link link-live"
-                          onClick={(event) => event.stopPropagation()}
-                        >
-                          <i className="pi pi-external-link"></i>
-                          {lang === 'en' ? 'View project' : 'Ver proyecto'}
-                        </a>
-                      )}
-                      {project.videoUrl && (
-                        <button
-                          className="project-link link-video"
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            openVideoOrModal(project.videoUrl!);
-                          }}
-                        >
-                          <i className="pi pi-play-circle"></i>
-                          {lang === 'en' ? 'View demo' : 'Ver demo'}
-                        </button>
-                      )}
-                      {project.images.length > 0 && (
-                        <button
-                          className="project-link link-gallery"
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            openLightbox(project);
-                          }}
-                        >
-                          <i className="pi pi-images"></i>
-                          {lang === 'en' ? 'View images' : 'Ver imágenes'}
-                        </button>
-                      )}
-                    </div>
+            {activeType !== null && (
+              <section className="projects-results" id="projects-results">
+                <div className="projects-list-head">
+                  <h2 className="projects-section-title">
+                    {activeType === 'all'
+                      ? lang === 'en'
+                        ? '// All projects'
+                        : '// Todos los proyectos'
+                      : `// ${typeLabels[activeType]}`}
+                  </h2>
+                  <span className="projects-count">
+                    {projectCountLabel(filteredProjects.length)}
+                  </span>
+                </div>
+
+                <div className="projects-grid-modern">
+                  {filteredProjects.map((project) =>
+                    renderProjectCard(project, { featured: project.featured }),
                   )}
                 </div>
-              </article>
-            ))}
-          </div>
 
-          {filteredProjects.length === 0 && (
-            <div className="projects-empty">
-              <i className="pi pi-search"></i>
-              <p>{lang === 'en' ? 'No projects in this category.' : 'No hay proyectos en esta categoría.'}</p>
-            </div>
-          )}
+                {filteredProjects.length === 0 && (
+                  <div className="projects-empty">
+                    <i className="pi pi-search"></i>
+                    <p>
+                      {lang === 'en'
+                        ? 'No projects in this category.'
+                        : 'No hay proyectos en esta categoría.'}
+                    </p>
+                  </div>
+                )}
+              </section>
+            )}
+          </div>
         </div>
       </div>
 
@@ -347,7 +489,13 @@ export function ProjectsPage() {
           </span>
         </div>
         <div className="status-right">
-          <span>{filteredProjects.length} {lang === 'en' ? 'projects' : 'proyectos'}</span>
+          <span>
+            {activeType === null
+              ? lang === 'en'
+                ? 'Pick a category'
+                : 'Elige una categoría'
+              : projectCountLabel(filteredProjects.length)}
+          </span>
         </div>
       </div>
 

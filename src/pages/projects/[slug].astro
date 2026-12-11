@@ -164,7 +164,7 @@ const dateEn = datesEn[project.date] ?? project.date;
         const lineHeight = parseFloat(colStyle.lineHeight) || 24;
         const padding = parseFloat(colStyle.paddingTop) + parseFloat(colStyle.paddingBottom);
         const height = editor.getBoundingClientRect().height;
-        const count = Math.max(1, Math.ceil((height - padding) / lineHeight));
+        const count = Math.max(1, Math.floor((height - padding) / lineHeight));
 
         if (col.childElementCount === count) return;
         col.innerHTML = Array.from({ length: count }, (_, i) => `<span>${i + 1}</span>`).join('');
